@@ -205,6 +205,17 @@
       ]
     },
     {
+      "package": "@odontogram/vue",
+      "export": ".",
+      "source": "packages/vue/src/index.ts",
+      "names": [
+        "OdontogramChart",
+        "type OdontogramAdapterData",
+        "type OdontogramChartExpose",
+        "type OdontogramComponentOptions"
+      ]
+    },
+    {
       "package": "@odontogram/dentition",
       "export": ".",
       "source": "packages/dentition/src/index.ts",
@@ -337,9 +348,7 @@
       "package": "@odontogram/svg",
       "export": "./catalog/node",
       "source": "packages/svg/src/catalog/load-node.ts",
-      "names": [
-        "loadCatalogSvgMarkup"
-      ]
+      "names": ["loadCatalogSvgMarkup"]
     },
     {
       "package": "@odontogram/svg",

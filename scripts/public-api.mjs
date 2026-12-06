@@ -10,6 +10,7 @@ const snapshotPath = path.join(rootDir, "api", "public-api.json");
 const entries = [
   { package: "@odontogram/core", export: ".", source: "packages/core/src/index.ts" },
   { package: "@odontogram/angular", export: ".", source: "packages/angular/src/index.ts" },
+  { package: "@odontogram/vue", export: ".", source: "packages/vue/src/index.ts" },
   { package: "@odontogram/dentition", export: ".", source: "packages/dentition/src/index.ts" },
   { package: "@odontogram/svg", export: ".", source: "packages/svg/src/index.ts" },
   {

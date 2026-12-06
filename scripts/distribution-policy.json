@@ -35,6 +35,14 @@
         "@odontogram/core": "0.1.0"
       }
     },
+    "@odontogram/vue": {
+      "path": "packages/vue",
+      "sideEffects": false,
+      "peerDependencies": {
+        "vue": "^3.5.0",
+        "@odontogram/core": "0.1.0"
+      }
+    },
     "@odontogram/svg": {
       "path": "packages/svg",
       "sideEffects": ["dist/style.css"],

@@ -13,7 +13,8 @@
       "@odontogram/svg": ["./packages/svg/src/index.ts"],
       "@odontogram/svg/contract": ["./packages/svg/src/contract/index.ts"],
       "@odontogram/svg/catalog": ["./packages/svg/src/catalog/index.ts"],
-      "@odontogram/angular": ["./packages/angular/src/index.ts"]
+      "@odontogram/angular": ["./packages/angular/src/index.ts"],
+      "@odontogram/vue": ["./packages/vue/src/index.ts"]
     }
   },
   "include": ["packages/**/*.ts", "vitest.config.ts"],
