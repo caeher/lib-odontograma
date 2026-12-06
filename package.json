@@ -28,7 +28,8 @@
     "api:check": "node scripts/public-api.mjs --check",
     "api:snapshot": "node scripts/public-api.mjs --write",
     "visual:check": "node scripts/visual-baseline.mjs --check",
-    "visual:snapshot": "node scripts/visual-baseline.mjs --write"
+    "visual:snapshot": "node scripts/visual-baseline.mjs --write",
+    "release:check": "node scripts/check-release-ready.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
