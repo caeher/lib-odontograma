@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -58 240 236" width="100%" height="100%" role="img" class="odontogram-svg theme-light">
+<title>Tooth 16</title>
+<style>
+.odontogram-svg {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      text-rendering: optimizeLegibility;
+      shape-rendering: geometricPrecision;
+      user-select: none;
+      -webkit-user-select: none;
+      
+    }
+    .odontogram-tooth-outline {
+      stroke: #999999;
+    }
+    .odontogram-surface-path {
+      stroke: #bbbbbb;
+      vector-effect: non-scaling-stroke;
+    }
+    .odontogram-tooth-label {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .odontogram-surface-label {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      fill: #6b7280;
+    }
+    .odontogram-orientation-label {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      fill: #6b7280;
+    }
+    .odontogram-midline-line {
+      stroke: #bdbdbd;
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+    }
+    .odontogram-midline-label {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      fill: #6b7280;
+    }
+    .odontogram-export-title {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .odontogram-export-legend-title {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .odontogram-export-legend-item text {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      fill: #6b7280;
+    }
+    .odontogram-missing-indicator line {
+      stroke: #e53935;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .odontogram-annotation path {
+      fill: none;
+      stroke-linecap: round;
+    }
+</style>
+<text class="odontogram-export-title" x="30" y="-36" text-anchor="middle">Tooth 16</text>
+<text class="odontogram-orientation-label" x="0" y="-2" text-anchor="middle">Tooth 16</text>
+<g class="odontogram-layer-annotations">
+</g>
+<g class="odontogram-tooth" data-tooth="16" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-60" y="10" width="120" height="140" rx="8" fill="#f5f5f5" stroke-width="1.5" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 40 30 L 60 30 L 60 130 L 40 130 Z" fill="#ef5350" stroke-width="0.5" />
+    <text class="odontogram-surface-label" x="50" y="84" text-anchor="middle" font-size="11">M</text>
+    <path class="odontogram-surface-path" d="M -40 30 L 40 30 L 40 130 L -40 130 Z" fill="#ef5350" stroke-width="0.5" />
+    <text class="odontogram-surface-label" x="0" y="84" text-anchor="middle" font-size="11">O</text>
+    <path class="odontogram-surface-path" d="M -60 30 L -40 30 L -40 130 L -60 130 Z" fill="#ef5350" stroke-width="0.5" />
+    <text class="odontogram-surface-label" x="-50" y="84" text-anchor="middle" font-size="11">D</text>
+    <path class="odontogram-surface-path" d="M -40 10 L 40 10 L 40 30 L -40 30 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <text class="odontogram-surface-label" x="0" y="24" text-anchor="middle" font-size="11">B</text>
+    <path class="odontogram-surface-path" d="M -40 130 L 40 130 L 40 150 L -40 150 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <text class="odontogram-surface-label" x="0" y="144" text-anchor="middle" font-size="11">L</text>
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="0" y="168" text-anchor="middle" font-size="14">16</text>
+  </g>
+</g>
+</svg>
