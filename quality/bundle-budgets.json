@@ -1,0 +1,14 @@
+{
+  "@odontogram/core": {
+    "file": "packages/core/dist/index.js",
+    "maxGzipBytes": 45056
+  },
+  "@odontogram/dentition": {
+    "file": "packages/dentition/dist/index.js",
+    "maxGzipBytes": 5632
+  },
+  "@odontogram/svg": {
+    "file": "packages/svg/dist/index.js",
+    "maxGzipBytes": 32768
+  }
+}
