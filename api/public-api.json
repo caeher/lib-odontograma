@@ -216,6 +216,18 @@
       ]
     },
     {
+      "package": "@odontogram/react",
+      "export": ".",
+      "source": "packages/react/src/index.ts",
+      "names": [
+        "OdontogramChart",
+        "type OdontogramAdapterData",
+        "type OdontogramChartHandle",
+        "type OdontogramChartProps",
+        "type OdontogramComponentOptions"
+      ]
+    },
+    {
       "package": "@odontogram/dentition",
       "export": ".",
       "source": "packages/dentition/src/index.ts",

@@ -58,4 +58,4 @@ An example is approved when `npm run build -w <package>` succeeds, the example i
 
 ## Out of scope for 1.0
 
-A React adapter is not required. `@odontogram/angular` and `@odontogram/vue` are optional and are not a 1.0 gate. Compatibility rules are in [versioning.md](versioning.md). Patient records, scheduling, billing, and diagnosis stay outside the library.
+`@odontogram/react`, `@odontogram/angular`, and `@odontogram/vue` are optional and are not a 1.0 gate. Compatibility rules are in [versioning.md](versioning.md). Patient records, scheduling, billing, and diagnosis stay outside the library.

@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Optional `@odontogram/react` adapter: one chart component with controlled and uncontrolled data, callbacks, a ref to the core instance, and unmount cleanup for callbacks and in-flight loaders. Server rendering and hydration emit an empty host; the chart is created after hydration. It is not a 1.0 release and is not published to npm.
 - Optional `@odontogram/vue` adapter: one chart component with typed props, events, `v-model`, an exposed instance, and unmount cleanup for callbacks and in-flight loaders. It is not a 1.0 release and is not published to npm.
 - Optional `@odontogram/angular` adapter: one chart component with typed inputs, outputs, instance access, and destroy cleanup for callbacks and in-flight loaders. It is not a 1.0 release and is not published to npm.
 - Rendered selection reads `readOnly`, `disabled`, and `selectable` on each interaction, so those options apply after the chart is mounted.

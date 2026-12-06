@@ -6,15 +6,15 @@ The chart is an odontogram only. The samples use synthetic marks on canonical to
 
 Node.js `>= 18` and npm `>= 9` match the repository. TypeScript consumers need TypeScript `>= 5.0`. The examples below are built with the versions in each `package.json`.
 
-| Example    | Workspace package               | Versions the example builds with                                                           |
-| ---------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
-| JavaScript | `odontogram-javascript-example` | Vite `6`, native ESM                                                                       |
-| TypeScript | `odontogram-vanilla-example`    | TypeScript `5.7`, Vite `6`                                                                 |
-| React      | `odontogram-react-example`      | `react` and `react-dom` `19.3.1`, `@vitejs/plugin-react` `4.7.0`, Vite `6`                 |
-| Vue        | `odontogram-vue-example`        | `vue` `3.5.47`, `@vitejs/plugin-vue` `6.1.1`, Vite `6`                                     |
-| Angular    | `odontogram-angular-example`    | `@angular/core` `19.2.25`, TypeScript `>= 5.5` and `< 5.9`, `zone.js` `0.15`, `rxjs` `7.8` |
+| Example    | Workspace package               | Versions the example builds with                                                                        |
+| ---------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| JavaScript | `odontogram-javascript-example` | Vite `6`, native ESM                                                                                    |
+| TypeScript | `odontogram-vanilla-example`    | TypeScript `5.7`, Vite `6`                                                                              |
+| React      | `odontogram-react-example`      | `react` and `react-dom` `19.3.1`, `@odontogram/react` `0.1.0`, `@vitejs/plugin-react` `4.7.0`, Vite `6` |
+| Vue        | `odontogram-vue-example`        | `vue` `3.5.47`, `@vitejs/plugin-vue` `6.1.1`, Vite `6`                                                  |
+| Angular    | `odontogram-angular-example`    | `@angular/core` `19.2.25`, TypeScript `>= 5.5` and `< 5.9`, `zone.js` `0.15`, `rxjs` `7.8`              |
 
-React packages in this table are examples, not an `@odontogram/react` adapter. Vue's row is the example; the adapter is `@odontogram/vue`. Angular's row is the example; the adapter is `@odontogram/angular`. Packaging rules are in [versioning](versioning.md). Mount and destroy rules are in [server rendering](guides/ssr.md), [the Vue guide](guides/vue.md), and [the Angular guide](guides/angular.md).
+React's row is the example; the adapter is `@odontogram/react`. Vue's row is the example; the adapter is `@odontogram/vue`. Angular's row is the example; the adapter is `@odontogram/angular`. Packaging rules are in [versioning](versioning.md). Mount and hydration rules are in [server rendering](guides/ssr.md), [the React guide](guides/react.md), [the Vue guide](guides/vue.md), and [the Angular guide](guides/angular.md).
 
 ## JavaScript
 
@@ -83,40 +83,35 @@ chart.addMark({
 
 ## React
 
-`examples/react`. Create the instance in `useEffect` and destroy it in the cleanup. React `19.3` and the Vite `6` plugin `4.7` are the versions this example builds with.
+`examples/react` uses `@odontogram/react`. React `19.3.1` and `react-dom` `19.3.1` build with the repository TypeScript `5.7`, Vite `6`, and `@vitejs/plugin-react` `4.7.0`. The adapter renders an empty host during server rendering and hydration, creates the chart in `useEffect`, and destroys it in the effect cleanup. Peer ranges, the prop list, and hydration are in [the React guide](guides/react.md).
 
 ```tsx
-import { useEffect, useRef } from "react";
-import { Odontogram } from "@odontogram/core";
+import { useRef } from "react";
 import { svgPlugin } from "@odontogram/svg";
-import "@odontogram/core/style.css";
-import "@odontogram/svg/style.css";
+import { OdontogramChart, type OdontogramChartHandle } from "@odontogram/react";
 
-export function OdontogramChart() {
-  const host = useRef<HTMLDivElement>(null);
+const plugins = [svgPlugin];
 
-  useEffect(() => {
-    const element = host.current;
-    if (!element) return undefined;
-    const chart = new Odontogram(element, {
-      plugins: [svgPlugin],
-      initialView: "permanent",
-      height: 420,
-    });
-    chart.render();
-    chart.addMark({
-      id: "demo-caries",
-      tooth: "16",
-      surfaces: ["O"],
-      type: "caries",
-      status: "existing",
-    });
-    return () => chart.destroy();
-  }, []);
+export function Chart() {
+  const chart = useRef<OdontogramChartHandle>(null);
 
-  return <div ref={host} />;
+  return (
+    <OdontogramChart
+      ref={chart}
+      plugins={plugins}
+      defaultData={{
+        marks: [
+          { id: "demo-caries", tooth: "16", surfaces: ["O"], type: "caries", status: "existing" },
+        ],
+      }}
+      readOnly={false}
+      options={{ initialView: "permanent", height: 420 }}
+    />
+  );
 }
 ```
+
+Call `chart.current.api` for `addMark`, `getState`, and the rest of the core instance. The example toggles the theme and read-only mode, loads a second external snapshot, and adds a mark through `api`. Import `@odontogram/core/style.css` and `@odontogram/svg/style.css` from the component, as `examples/react/src/main.tsx` does.
 
 ## Vue
 

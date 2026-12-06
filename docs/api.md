@@ -1302,3 +1302,30 @@ Review gallery: `npm run gallery` (`examples/svg-gallery`).
 | `dataLoadFail`      | `dataLoadDidFail`      |
 
 The prop watch is not deep. Replace `options` or the model object to publish a change. `api` on the template ref is the `Odontogram` instance after `onMounted`, and `null` after unmount. Importing the package does not touch the DOM. Mount and cleanup rules are in [the Vue guide](guides/vue.md).
+
+## React adapter
+
+`@odontogram/react` exports `OdontogramChart`. It is an optional peer of `react` and `react-dom` `^19.3.0` and `@odontogram/core` `0.1.0`. The package does not import `@odontogram/svg`; pass `svgPlugin` in the `plugins` prop. The module begins with `"use client"`.
+
+| Prop          | Role                                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------------------------- |
+| `plugins`     | Renderer plugins. A list that is not deeply equal creates a new instance.                                  |
+| `data`        | Controlled state or saved document. A value that already matches the chart is ignored.                     |
+| `defaultData` | Uncontrolled initial state. Used only when `data` is omitted, and only when the instance is created.       |
+| `readOnly`    | Blocks rendered edits. `api` methods stay available.                                                       |
+| `options`     | Other `OdontogramOptions`. `initialView`, `mode`, `instanceId`, and tooth resources recreate the instance. |
+| `loader`      | Async source. Replacing or clearing it aborts the previous request.                                        |
+
+| Callback              | Core callback          |
+| --------------------- | ---------------------- |
+| `onDataChange`        | `stateDidChange` state |
+| `onSelectionChange`   | `selectionDidChange`   |
+| `onMarksChange`       | `marksSet`             |
+| `onStateChange`       | `stateDidChange`       |
+| `onToothClick`        | `toothClick`           |
+| `onSurfaceClick`      | `surfaceClick`         |
+| `onDataLoadingChange` | `dataLoadingDidChange` |
+| `onDataLoad`          | `dataDidLoad`          |
+| `onDataLoadFail`      | `dataLoadDidFail`      |
+
+The prop effect compares `plugins`, `data`, `readOnly`, `options`, and `loader` by reference. Replace `options` or `data` to publish a change. `ref.current.api` is the `Odontogram` instance after the client effect, and `null` before that. Unmount clears `ref.current`. Server rendering and hydration both produce an empty host; the SVG is mounted after hydration. Importing the package does not touch the DOM. Mount and cleanup rules are in [the React guide](guides/react.md).

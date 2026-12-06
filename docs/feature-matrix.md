@@ -156,7 +156,7 @@ Legend: ✅ implemented · 🔲 planned · — not applicable
 | ---------------------------- | :--: | :-------: | :-: | :-----: | :------: | -------- |
 | Vanilla JS example           |  —   |     —     |  —  |    —    |    —     | 01       |
 | Angular adapter              |  —   |     —     |  —  |    —    |    ✅    | 08       |
-| React adapter                |  —   |     —     |  —  |    —    |    🔲    | later    |
+| React adapter                |  —   |     —     |  —  |    —    |    ✅    | 08       |
 | Vue adapter                  |  —   |     —     |  —  |    —    |    ✅    | 08       |
 | State serialization fixtures |  ✅  |     —     |  —  |    —    |    —     | 02       |
 | Backend / persistence        |  —   |     —     |  —  |    —    |    —     | excluded |
