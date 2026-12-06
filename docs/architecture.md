@@ -89,14 +89,14 @@ Plugins are created with `createPlugin()` using a stable id, semantic version, p
 
 The SVG plugin is one renderer implementation. Other view plugins can consume dental renderers and symbols through `ViewRenderContext`, while tools use the core odontogram command interface.
 
-### Adapters (future)
+### Adapters
 
-Thin wrappers for React, Vue, Svelte, etc. that manage `Odontogram` lifecycle (mount/unmount) and bridge props to options/state. **Documented as the standard integration pattern:**
+Thin wrappers that manage `Odontogram` lifecycle (mount/unmount) and bridge inputs to options/state. `@odontogram/angular` is the Angular wrapper. React, Vue, and Svelte follow the same pattern when they are added.
 
-- **Packaging structure:** Dedicated packages (e.g. `@odontogram/react`, `@odontogram/vue`).
-- **Dependencies:** Declare `@odontogram/core` and the host framework (e.g. `react >= 18`) as `peerDependencies`. Adapters never bundle core to prevent instance duplication.
-- **Renderer agnosticism:** Adapters accept `plugins` (e.g. `[svgPlugin]`) as props rather than hardcoding a specific renderer.
-- **Controlled vs Uncontrolled:** Prop updates trigger `setOption()` / `setState()` wrapped in `batchRendering()`, and callbacks notify parent component state.
+- **Packaging structure:** Dedicated packages (`@odontogram/angular`; later `@odontogram/react`, `@odontogram/vue`).
+- **Dependencies:** Declare `@odontogram/core` and the host framework as `peerDependencies`. Adapters never bundle core, so the host and the chart share one instance.
+- **Renderer agnosticism:** Adapters accept `plugins` (for example `[svgPlugin]`) as inputs rather than importing a renderer.
+- **Controlled vs Uncontrolled:** Input updates call `setOption()` inside `batchRendering()`. Callbacks notify the parent. Writing the emitted state back into the data input does not create another update when it already matches the chart.
 
 ## Distribution and packaging strategy
 
@@ -145,7 +145,7 @@ dentition → (no internal deps)
 | View plugins (dayGrid, timeGrid) | View plugins (permanent, deciduous, mixed) |
 | `eventClick`, `dateClick`        | `toothClick`, `surfaceClick`               |
 | `eventDidMount`                  | `toothDidMount`, `markDidMount`            |
-| Connectors (React, Vue)          | Adapters (future)                          |
+| Connectors (React, Vue)          | Adapters (`@odontogram/angular`; React and Vue later) |
 
 The goal is API familiarity for developers who know FullCalendar, without any runtime coupling.
 

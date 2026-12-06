@@ -14,7 +14,7 @@ Node.js `>= 18` and npm `>= 9` match the repository. TypeScript consumers need T
 | Vue        | `odontogram-vue-example`        | `vue` `3.5.47`, `@vitejs/plugin-vue` `6.1.1`, Vite `6`                                     |
 | Angular    | `odontogram-angular-example`    | `@angular/core` `19.2.25`, TypeScript `>= 5.5` and `< 5.9`, `zone.js` `0.15`, `rxjs` `7.8` |
 
-React, Vue, and Angular packages in this table are examples, not `@odontogram/react` or `@odontogram/vue` adapters. Adapter packaging rules are in [versioning](versioning.md). Mount and destroy rules are in [server rendering](guides/ssr.md).
+React and Vue packages in this table are examples, not `@odontogram/react` or `@odontogram/vue` adapters. Angular's row is the example; the adapter is `@odontogram/angular`. Packaging rules are in [versioning](versioning.md). Mount and destroy rules are in [server rendering](guides/ssr.md) and [the Angular guide](guides/angular.md).
 
 ## JavaScript
 
@@ -163,51 +163,43 @@ onBeforeUnmount(() => {
 
 ## Angular
 
-`examples/angular`. `@angular/core` `19.2.25` builds with the repository TypeScript `5.7` (`>= 5.5` and `< 5.9`). `afterNextRender` runs in the browser.
+`examples/angular` uses `@odontogram/angular`. `@angular/core` `19.2.25` builds with the repository TypeScript `5.7` (`>= 5.5` and `< 5.9`). The adapter mounts the chart in the browser and destroys it with the component. Peer ranges, SSR import, and the input list are in [the Angular guide](guides/angular.md).
 
 ```ts
-import {
-  afterNextRender,
-  Component,
-  DestroyRef,
-  ElementRef,
-  inject,
-  viewChild,
-} from "@angular/core";
-import { Odontogram } from "@odontogram/core";
+import { Component } from "@angular/core";
 import { svgPlugin } from "@odontogram/svg";
+import { OdontogramComponent } from "@odontogram/angular";
 
 @Component({
-  selector: "odontogram-chart",
+  selector: "app-root",
   standalone: true,
-  template: "<div #host></div>",
+  imports: [OdontogramComponent],
+  template: `
+    <odontogram-chart
+      [plugins]="plugins"
+      [data]="data"
+      [readOnly]="false"
+      [options]="options"
+      (selectionChange)="onSelection($event)"
+    />
+  `,
 })
-export class OdontogramChart {
-  private readonly host = viewChild.required<ElementRef<HTMLElement>>("host");
-  private readonly destroyRef = inject(DestroyRef);
+export class AppComponent {
+  readonly plugins = [svgPlugin];
+  readonly options = { initialView: "permanent" as const, height: 420 };
+  readonly data = {
+    marks: [
+      { id: "demo-caries", tooth: "16", surfaces: ["O"], type: "caries", status: "existing" },
+    ],
+  };
 
-  constructor() {
-    afterNextRender(() => {
-      const chart = new Odontogram(this.host().nativeElement, {
-        plugins: [svgPlugin],
-        initialView: "permanent",
-        height: 420,
-      });
-      chart.render();
-      chart.addMark({
-        id: "demo-caries",
-        tooth: "16",
-        surfaces: ["O"],
-        type: "caries",
-        status: "existing",
-      });
-      this.destroyRef.onDestroy(() => chart.destroy());
-    });
+  onSelection(arg: { selection: { teeth: string[] } }): void {
+    console.log(arg.selection.teeth.join(", "));
   }
 }
 ```
 
-Import `@odontogram/core/style.css` and `@odontogram/svg/style.css` from the global stylesheet. The Angular example does that in `src/styles.css`.
+Call `chart.api` on a `viewChild(OdontogramComponent)` for `addMark`, `getState`, and the rest of the core instance. The example toggles read-only, loads a second external snapshot, and adds a mark through `api`. Import `@odontogram/core/style.css` and `@odontogram/svg/style.css` from the global stylesheet (`src/styles.css`).
 
 ## Gallery
 

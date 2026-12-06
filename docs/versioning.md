@@ -38,7 +38,7 @@ These numbers are independent. A package patch does not by itself bump the docum
 | Saved documents   | `CURRENT_SCHEMA_VERSION` and document migrations                     | New optional fields, with a migration when older documents must change | Shipping a schema the installed package cannot migrate                                   |
 | SVG resources     | catalog `contractVersion` and `catalogVersion`                       | New catalog family that passes the current contract                    | Contract change that rejects previously valid tooth SVG                                  |
 | Notation adapters | `registerNotation`                                                   | New notation id whose adapter still reads and writes canonical FDI ids | Changing the meaning of an existing canonical id                                         |
-| Adapters          | Future `@odontogram/react` or `@odontogram/vue` packages             | Peer range accepts the installed core                                  | Core major released without a matching adapter                                           |
+| Adapters          | `@odontogram/angular`; future `@odontogram/react` and `@odontogram/vue` | Peer range accepts the installed core and the host framework          | Core major released without a matching adapter                                           |
 
 Core does not depend on dentition, svg, or adapters. Dentition does not depend on core or svg. Svg depends on the same version of core and dentition. Host applications compose the packages.
 
@@ -54,7 +54,9 @@ Tooth identities and the built-in FDI, Universal, and Palmer adapters are a comp
 
 ### Adapters
 
-Framework adapters are not part of the 0.1 line. When one is added, set `"odontogram": { "role": "adapter" }` in its `package.json`, declare `@odontogram/core` and the host framework as `peerDependencies`, and do not put `@odontogram/core` in `dependencies`. The pack check rejects an adapter that bundles core. An adapter's peer range must accept the core version it claims to support.
+`@odontogram/angular` is an optional adapter on the same `0.1.0` version as core. It is not a 1.0 gate and it is not published from this repository. React and Vue adapters are still future packages.
+
+An adapter sets `"odontogram": { "role": "adapter" }` in its `package.json`, declares `@odontogram/core` and the host framework as `peerDependencies`, and does not put `@odontogram/core` in `dependencies`. The pack check rejects an adapter that bundles core. An adapter's peer range must accept the core version it claims to support. The Angular adapter peers on `@angular/core` `^19.2.0` and `@odontogram/core` `0.1.0`. Details are in [the Angular guide](guides/angular.md).
 
 ## Packaging contract
 
@@ -63,7 +65,7 @@ The pack check reads [`scripts/distribution-policy.json`](../scripts/distributio
 - Public entry points are the `exports` map. Each `types` and `import` target is present, non-empty, and ESM. Declarations contain exports. JavaScript entries do not call `require`.
 - CSS is published at `@odontogram/core/style.css` and `@odontogram/svg/style.css`. Dentition sets `"sideEffects": false`. Core and svg limit side effects to `dist/style.css`, so a bundler can tree-shake JavaScript imports. The pack check bundles one export from core, dentition, and `@odontogram/svg/contract`, runs that bundle, and fails if an unused export such as `palmerAdapter`, `ODONTOGRAM_PLUGIN_API_VERSION`, or `prefixElementIds` is still in it.
 - `@odontogram/svg` ships the occlusal catalog SVG files, their metadata, and the schematic template. Dentition ships its fixtures.
-- Peer dependencies of the three packages stay empty. Svg's dependency on core and dentition is a direct, exact-version dependency, not a peer.
+- Peer dependencies of core, dentition, and svg stay empty. Svg's dependency on core and dentition is a direct, exact-version dependency, not a peer. `@odontogram/angular` peers on `@angular/core` and `@odontogram/core` and does not list core under `dependencies`.
 - Each tarball includes the Apache-2.0 `LICENSE` and the repository `NOTICE`. Attributions for FDI, Universal, Palmer, and the architectural references live in [`attributions.md`](attributions.md) and in `NOTICE`.
 
 ## Review gates

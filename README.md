@@ -64,6 +64,7 @@ odontogram.setState({
 | `@odontogram/core`      | `0.1.0` | Instance API, options, state, plugins, hooks, host styles                        |
 | `@odontogram/dentition` | `0.1.0` | Canonical tooth catalog, clinical surfaces, notation labels, orientation mapping |
 | `@odontogram/svg`       | `0.1.0` | Schematic SVG view plugin, contract validator, occlusal catalog (`/catalog`)     |
+| `@odontogram/angular`   | `0.1.0` | Optional Angular 19.2 adapter. Peers on core; the host passes the SVG plugin    |
 
 ## Documentation
 
@@ -72,6 +73,7 @@ odontogram.setState({
 - [Feature matrix](docs/feature-matrix.md) — compatibility across packages
 - [API reference](docs/api.md) — constructor, methods, options, state, hooks, CSS, JSON, visual presets
 - [Quick start](docs/quickstart.md) — JavaScript, TypeScript, React, Vue, and Angular
+- [Angular adapter](docs/guides/angular.md) — inputs, outputs, peers, and client mounting
 - [SVG and plugins](docs/guides/svg-and-plugins.md) — tooth drawings and extensions
 - [Accessibility integration](docs/guides/accessibility.md) — host responsibilities
 - [Server rendering](docs/guides/ssr.md) — mount the chart in the browser

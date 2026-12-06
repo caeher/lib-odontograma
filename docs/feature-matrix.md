@@ -155,6 +155,7 @@ Legend: ✅ implemented · 🔲 planned · — not applicable
 | Feature                      | Core | Dentition | SVG | Plugins | Adapters | Stage    |
 | ---------------------------- | :--: | :-------: | :-: | :-----: | :------: | -------- |
 | Vanilla JS example           |  —   |     —     |  —  |    —    |    —     | 01       |
+| Angular adapter              |  —   |     —     |  —  |    —    |    ✅    | 08       |
 | React adapter                |  —   |     —     |  —  |    —    |    🔲    | later    |
 | Vue adapter                  |  —   |     —     |  —  |    —    |    🔲    | later    |
 | State serialization fixtures |  ✅  |     —     |  —  |    —    |    —     | 02       |
