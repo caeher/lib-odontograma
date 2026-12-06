@@ -32,6 +32,12 @@ jobs:
         run: npm run api:check
       - name: Check visual baselines
         run: npm run visual:check
+      - name: Check bundle budgets
+        run: npm run test:bundle
+      - name: Install browser matrix
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Browser matrix
+        run: npm run test:browsers
       - name: Report 1.0 blockers
         run: npm run release:check
       - name: Pack and installation smoke test
