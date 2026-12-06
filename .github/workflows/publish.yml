@@ -1,0 +1,74 @@
+# Packs and, only when explicitly requested, publishes @odontogram/*.
+# Dry-run is the default. A real publish requires a vX.Y.Z tag, npm trusted
+# publishing on the protected "npm" environment, and no open 1.0 blockers.
+# This repo does not store an npm token.
+
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Pack and smoke-test without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Pack and installation smoke test
+        run: npm run verify:pack
+      - name: Dry-run npm publish
+        run: |
+          npm publish -w @odontogram/dentition --access public --dry-run
+          npm publish -w @odontogram/core --access public --dry-run
+          npm publish -w @odontogram/svg --access public --dry-run
+
+  publish:
+    needs: verify
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+      - name: Install npm with trusted publishing
+        run: npm install -g npm@11
+      - run: npm ci
+      - name: Require an immutable release tag
+        run: node scripts/check-publish-tag.mjs
+      - name: Refuse publish while 1.0 blockers are open
+        run: node scripts/check-release-ready.mjs --require-clear
+      - name: Build
+        run: npm run build
+      - name: Pack and installation smoke test
+        run: npm run verify:pack
+      - name: Publish with provenance
+        run: |
+          npm publish -w @odontogram/dentition --access public --provenance
+          npm publish -w @odontogram/core --access public --provenance
+          npm publish -w @odontogram/svg --access public --provenance
