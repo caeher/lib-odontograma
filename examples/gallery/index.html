@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odontogram gallery</title>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Synthetic chart</p>
+        <h1>Odontogram gallery</h1>
+        <p class="scope">
+          Teeth, surfaces, marks, and presentation only. Nothing here is a patient, a visit, a
+          diagnosis, or a charge. Switch the visual preset to change colors without changing the
+          marks.
+        </p>
+      </div>
+      <label class="preset">
+        Visual preset
+        <select id="preset"></select>
+      </label>
+    </header>
+    <div class="layout">
+      <nav aria-label="Gallery scenarios">
+        <div id="scenario-nav" class="nav"></div>
+      </nav>
+      <section class="stage">
+        <div id="chart" data-scenario="dentitions"></div>
+        <div class="copy">
+          <h2 id="scenario-title"></h2>
+          <p id="scenario-text"></p>
+          <div id="scenario-controls" class="controls"></div>
+          <p id="status" class="status" role="status"></p>
+          <img id="png-preview" alt="" hidden />
+          <pre id="export-output" hidden></pre>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
