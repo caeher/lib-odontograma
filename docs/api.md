@@ -16,8 +16,9 @@ This page documents the public odontogram API: options, methods, callbacks, type
 | State model    | [OdontogramState](#odontogramstate)                                     |
 | Visual presets | [Visual presets](#visual-presets)                                       |
 | Angular        | [Angular adapter](#angular-adapter)                                     |
+| Vue            | [Vue adapter](#vue-adapter)                                             |
 
-Practical guides: [quick start](quickstart.md), [SVG and plugins](guides/svg-and-plugins.md), [accessibility](guides/accessibility.md), [server rendering](guides/ssr.md), and [persistence](guides/persistence.md).
+Practical guides: [quick start](quickstart.md), [Vue adapter](guides/vue.md), [Angular adapter](guides/angular.md), [SVG and plugins](guides/svg-and-plugins.md), [accessibility](guides/accessibility.md), [server rendering](guides/ssr.md), and [persistence](guides/persistence.md).
 
 ## Odontogram
 
@@ -1255,23 +1256,49 @@ Review gallery: `npm run gallery` (`examples/svg-gallery`).
 
 `@odontogram/angular` exports `OdontogramComponent`. It is an optional peer of `@angular/core` `^19.2.0` and `@odontogram/core` `0.1.0`. The package does not import `@odontogram/svg`; pass `svgPlugin` in the `plugins` input.
 
-| Input      | Role                                                                                         |
-| ---------- | -------------------------------------------------------------------------------------------- |
-| `plugins`  | Renderer plugins. Changing the list creates a new instance.                                 |
-| `data`     | External state or saved document. A value that already matches the chart is ignored.        |
-| `readOnly` | Blocks rendered edits. `api` methods stay available.                                         |
+| Input      | Role                                                                                                       |
+| ---------- | ---------------------------------------------------------------------------------------------------------- |
+| `plugins`  | Renderer plugins. Changing the list creates a new instance.                                                |
+| `data`     | External state or saved document. A value that already matches the chart is ignored.                       |
+| `readOnly` | Blocks rendered edits. `api` methods stay available.                                                       |
 | `options`  | Other `OdontogramOptions`. `initialView`, `mode`, `instanceId`, and tooth resources recreate the instance. |
-| `loader`   | Async source. Replacing or clearing it aborts the previous request.                         |
+| `loader`   | Async source. Replacing or clearing it aborts the previous request.                                        |
 
-| Output                | Core callback            |
-| --------------------- | ------------------------ |
-| `selectionChange`     | `selectionDidChange`     |
-| `marksChange`         | `marksSet`               |
-| `stateChange`         | `stateDidChange`         |
-| `toothClick`          | `toothClick`             |
-| `surfaceClick`        | `surfaceClick`           |
-| `dataLoadingChange`   | `dataLoadingDidChange`   |
-| `dataLoad`            | `dataDidLoad`            |
-| `dataLoadFail`        | `dataLoadDidFail`        |
+| Output              | Core callback          |
+| ------------------- | ---------------------- |
+| `selectionChange`   | `selectionDidChange`   |
+| `marksChange`       | `marksSet`             |
+| `stateChange`       | `stateDidChange`       |
+| `toothClick`        | `toothClick`           |
+| `surfaceClick`      | `surfaceClick`         |
+| `dataLoadingChange` | `dataLoadingDidChange` |
+| `dataLoad`          | `dataDidLoad`          |
+| `dataLoadFail`      | `dataLoadDidFail`      |
 
 `api` is the `Odontogram` instance after the browser mounts the host, and `null` after destroy. Outputs run inside Angular's zone. Importing the package does not touch the DOM. Mount and cleanup rules are in [the Angular guide](guides/angular.md).
+
+## Vue adapter
+
+`@odontogram/vue` exports `OdontogramChart`. It is an optional peer of `vue` `^3.5.0` and `@odontogram/core` `0.1.0`. The package does not import `@odontogram/svg`; pass `svgPlugin` in the `plugins` prop.
+
+| Prop                     | Role                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `plugins`                | Renderer plugins. A list that is not deeply equal creates a new instance.                                  |
+| `v-model` / `modelValue` | External state or saved document. A value that already matches the chart is ignored.                       |
+| `readOnly`               | Blocks rendered edits. `api` methods stay available.                                                       |
+| `options`                | Other `OdontogramOptions`. `initialView`, `mode`, `instanceId`, and tooth resources recreate the instance. |
+| `loader`                 | Async source. Replacing or clearing it aborts the previous request.                                        |
+
+| Event               | Core callback          |
+| ------------------- | ---------------------- |
+| `update:modelValue` | `stateDidChange` state |
+| `selectionChange`   | `selectionDidChange`   |
+| `marksChange`       | `marksSet`             |
+| `stateChange`       | `stateDidChange`       |
+| `toothClick`        | `toothClick`           |
+| `surfaceClick`      | `surfaceClick`         |
+| `dataLoadingChange` | `dataLoadingDidChange` |
+| `dataLoad`          | `dataDidLoad`          |
+| `dataLoadFail`      | `dataLoadDidFail`      |
+
+The prop watch is not deep. Replace `options` or the model object to publish a change. `api` on the template ref is the `Odontogram` instance after `onMounted`, and `null` after unmount. Importing the package does not touch the DOM. Mount and cleanup rules are in [the Vue guide](guides/vue.md).

@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Optional `@odontogram/vue` adapter: one chart component with typed props, events, `v-model`, an exposed instance, and unmount cleanup for callbacks and in-flight loaders. It is not a 1.0 release and is not published to npm.
 - Optional `@odontogram/angular` adapter: one chart component with typed inputs, outputs, instance access, and destroy cleanup for callbacks and in-flight loaders. It is not a 1.0 release and is not published to npm.
 - Rendered selection reads `readOnly`, `disabled`, and `selectable` on each interaction, so those options apply after the chart is mounted.
 - Quality suites for model validation, marking undo/redo, permanent/primary/mixed visual snapshots, performance budgets, bundle limits, and a Chromium, Firefox, and WebKit touch pass. Issue #32 is no longer a 1.0 blocker. The manual browser matrix is still open.

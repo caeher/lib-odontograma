@@ -14,7 +14,7 @@ Node.js `>= 18` and npm `>= 9` match the repository. TypeScript consumers need T
 | Vue        | `odontogram-vue-example`        | `vue` `3.5.47`, `@vitejs/plugin-vue` `6.1.1`, Vite `6`                                     |
 | Angular    | `odontogram-angular-example`    | `@angular/core` `19.2.25`, TypeScript `>= 5.5` and `< 5.9`, `zone.js` `0.15`, `rxjs` `7.8` |
 
-React and Vue packages in this table are examples, not `@odontogram/react` or `@odontogram/vue` adapters. Angular's row is the example; the adapter is `@odontogram/angular`. Packaging rules are in [versioning](versioning.md). Mount and destroy rules are in [server rendering](guides/ssr.md) and [the Angular guide](guides/angular.md).
+React packages in this table are examples, not an `@odontogram/react` adapter. Vue's row is the example; the adapter is `@odontogram/vue`. Angular's row is the example; the adapter is `@odontogram/angular`. Packaging rules are in [versioning](versioning.md). Mount and destroy rules are in [server rendering](guides/ssr.md), [the Vue guide](guides/vue.md), and [the Angular guide](guides/angular.md).
 
 ## JavaScript
 
@@ -120,46 +120,34 @@ export function OdontogramChart() {
 
 ## Vue
 
-`examples/vue`. Vue `3.5` and `@vitejs/plugin-vue` `6` are the versions this example builds with.
+`examples/vue` uses `@odontogram/vue`. Vue `3.5.47` builds with the repository TypeScript `5.7` and Vite `6`. The adapter mounts the chart in `onMounted` and destroys it before unmount. Peer ranges, SSR import, and the prop list are in [the Vue guide](guides/vue.md).
 
 ```vue
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
-import { Odontogram } from "@odontogram/core";
+import { ref } from "vue";
 import { svgPlugin } from "@odontogram/svg";
-import "@odontogram/core/style.css";
-import "@odontogram/svg/style.css";
+import { OdontogramChart, type OdontogramChartExpose } from "@odontogram/vue";
 
-const host = ref<HTMLElement | null>(null);
-let chart: Odontogram | null = null;
-
-onMounted(() => {
-  if (!host.value) return;
-  chart = new Odontogram(host.value, {
-    plugins: [svgPlugin],
-    initialView: "permanent",
-    height: 420,
-  });
-  chart.render();
-  chart.addMark({
-    id: "demo-caries",
-    tooth: "16",
-    surfaces: ["O"],
-    type: "caries",
-    status: "existing",
-  });
+const plugins = [svgPlugin];
+const chart = ref<OdontogramChartExpose | null>(null);
+const data = ref({
+  marks: [{ id: "demo-caries", tooth: "16", surfaces: ["O"], type: "caries", status: "existing" }],
 });
-
-onBeforeUnmount(() => {
-  chart?.destroy();
-  chart = null;
-});
+const options = { initialView: "permanent" as const, height: 420 };
 </script>
 
 <template>
-  <div ref="host"></div>
+  <OdontogramChart
+    ref="chart"
+    v-model="data"
+    :plugins="plugins"
+    :read-only="false"
+    :options="options"
+  />
 </template>
 ```
+
+Call `chart.api` on the template ref for `addMark`, `getState`, and the rest of the core instance. The example toggles the theme and read-only mode, loads a second external snapshot, and adds a mark through `api`. Import `@odontogram/core/style.css` and `@odontogram/svg/style.css` from the component, as `examples/vue/src/App.vue` does.
 
 ## Angular
 
