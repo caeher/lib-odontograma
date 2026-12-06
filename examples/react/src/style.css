@@ -13,7 +13,40 @@ p {
   max-width: 40rem;
 }
 
-main > div {
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #d9d0c3;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #1c2430;
+}
+
+button:focus-visible {
+  outline: 2px solid #1c2430;
+  outline-offset: 2px;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  color: #5c564c;
+}
+
+.odontogram-chart {
   background: #fff;
   border: 1px solid #e4ddd2;
   border-radius: 12px;
