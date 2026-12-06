@@ -1,0 +1,28 @@
+{
+  "view": "mixed",
+  "selection": { "teeth": [], "surfaces": [] },
+  "teeth": {
+    "16": { "presence": "present" },
+    "55": { "presence": "present" },
+    "54": { "presence": "missing" },
+    "14": { "presence": "unerupted" }
+  },
+  "marks": [
+    {
+      "id": "sealant-16-o",
+      "type": "sealant",
+      "status": "completed",
+      "target": { "tooth": "16", "surfaces": ["O"] },
+      "tooth": "16",
+      "surfaces": ["O"]
+    },
+    {
+      "id": "caries-55-m",
+      "type": "caries",
+      "status": "existing",
+      "target": { "tooth": "55", "surfaces": ["M"] },
+      "tooth": "55",
+      "surfaces": ["M"]
+    }
+  ]
+}

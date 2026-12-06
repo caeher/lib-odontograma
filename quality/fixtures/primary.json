@@ -1,0 +1,15 @@
+{
+  "view": "primary",
+  "selection": { "teeth": [], "surfaces": [] },
+  "teeth": { "51": { "presence": "missing" } },
+  "marks": [
+    {
+      "id": "crown-54",
+      "type": "crown",
+      "status": "completed",
+      "target": { "tooth": "54" },
+      "tooth": "54",
+      "surfaces": []
+    }
+  ]
+}

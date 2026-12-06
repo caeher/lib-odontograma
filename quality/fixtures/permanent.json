@@ -1,0 +1,23 @@
+{
+  "view": "permanent",
+  "selection": { "teeth": [], "surfaces": [] },
+  "teeth": { "18": { "presence": "missing" } },
+  "marks": [
+    {
+      "id": "restoration-16-mod",
+      "type": "restoration",
+      "status": "completed",
+      "target": { "tooth": "16", "surfaces": ["M", "O", "D"] },
+      "tooth": "16",
+      "surfaces": ["M", "O", "D"]
+    },
+    {
+      "id": "caries-26-o",
+      "type": "caries",
+      "status": "existing",
+      "target": { "tooth": "26", "surfaces": ["O"] },
+      "tooth": "26",
+      "surfaces": ["O"]
+    }
+  ]
+}

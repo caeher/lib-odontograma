@@ -1,0 +1,20 @@
+{
+  "view": "permanent",
+  "selection": { "teeth": [], "surfaces": [] },
+  "teeth": { "15": { "presence": "missing" } },
+  "marks": [
+    {
+      "id": "bridge-14-15-16",
+      "type": "bridge",
+      "status": "planned",
+      "target": {
+        "teeth": ["14", "15", "16"],
+        "targets": [
+          { "tooth": "14", "role": "support", "anchor": "anchor-center" },
+          { "tooth": "15", "role": "pontic", "anchor": "anchor-center" },
+          { "tooth": "16", "role": "support", "anchor": "anchor-center" }
+        ]
+      }
+    }
+  ]
+}
