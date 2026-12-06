@@ -13,6 +13,7 @@ const entries = [
   { id: "@odontogram/core", file: "packages/core/dist/index.js" },
   { id: "@odontogram/dentition", file: "packages/dentition/dist/index.js" },
   { id: "@odontogram/svg", file: "packages/svg/dist/index.js" },
+  { id: "@odontogram/angular", file: "packages/angular/dist/index.js" },
 ];
 
 function localImports(filePath, source) {

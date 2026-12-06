@@ -10,5 +10,9 @@
   "@odontogram/svg": {
     "file": "packages/svg/dist/index.js",
     "maxGzipBytes": 32768
+  },
+  "@odontogram/angular": {
+    "file": "packages/angular/dist/index.js",
+    "maxGzipBytes": 8192
   }
 }

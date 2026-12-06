@@ -12,6 +12,7 @@
     "@angular/compiler": "19.2.25",
     "@angular/core": "19.2.25",
     "@angular/platform-browser": "19.2.25",
+    "@odontogram/angular": "0.1.0",
     "@odontogram/core": "0.1.0",
     "@odontogram/svg": "0.1.0",
     "rxjs": "7.8.1",

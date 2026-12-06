@@ -27,6 +27,14 @@
         "fixtures/orientation.json"
       ]
     },
+    "@odontogram/angular": {
+      "path": "packages/angular",
+      "sideEffects": false,
+      "peerDependencies": {
+        "@angular/core": "^19.2.0",
+        "@odontogram/core": "0.1.0"
+      }
+    },
     "@odontogram/svg": {
       "path": "packages/svg",
       "sideEffects": ["dist/style.css"],

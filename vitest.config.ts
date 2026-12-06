@@ -11,6 +11,7 @@ export default defineConfig({
       "@odontogram/dentition": path.resolve(rootDir, "packages/dentition/src/index.ts"),
       "@odontogram/svg": path.resolve(rootDir, "packages/svg/src/index.ts"),
       "@odontogram/svg/contract": path.resolve(rootDir, "packages/svg/src/contract/index.ts"),
+      "@odontogram/angular": path.resolve(rootDir, "packages/angular/src/index.ts"),
     },
   },
   test: {
