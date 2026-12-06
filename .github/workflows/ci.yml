@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -15,7 +18,21 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
-      - run: npm run validate:svg
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Validate SVG resources
+        run: npm run validate:svg
+      - name: Check public API snapshot
+        run: npm run api:check
+      - name: Check visual baselines
+        run: npm run visual:check
+      - name: Report 1.0 blockers
+        run: npm run release:check
+      - name: Pack and installation smoke test
+        run: npm run verify:pack
