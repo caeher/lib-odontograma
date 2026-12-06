@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Dental numbering, surface codes, and dentition catalogs",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caeher/lib-odontograma.git",
+    "directory": "packages/dentition"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -15,7 +23,8 @@
   },
   "files": [
     "dist",
-    "fixtures"
+    "fixtures",
+    "NOTICE"
   ],
   "sideEffects": false,
   "engines": {
@@ -23,6 +32,7 @@
     "npm": ">=9.0.0"
   },
   "scripts": {
+    "prepack": "node ../../scripts/stage-license.mjs",
     "build": "tsup src/index.ts --format esm --dts --clean",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

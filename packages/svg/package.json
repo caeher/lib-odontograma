@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Schematic SVG renderer plugin for odontogram",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caeher/lib-odontograma.git",
+    "directory": "packages/svg"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -30,7 +38,8 @@
     "dist",
     "resources",
     "schema",
-    "fixtures/contract"
+    "fixtures/contract",
+    "NOTICE"
   ],
   "sideEffects": [
     "dist/style.css"
@@ -40,6 +49,7 @@
     "npm": ">=9.0.0"
   },
   "scripts": {
+    "prepack": "node ../../scripts/stage-license.mjs",
     "build": "tsup src/index.ts src/catalog/index.ts src/catalog/load-node.ts src/contract/index.ts src/contract/cli/validate-svg.ts src/contract/cli/validate-catalog-svg.ts --format esm --dts --clean && node --input-type=module -e \"import fs from 'node:fs'; fs.copyFileSync('src/style.css', 'dist/style.css')\"",
     "generate:catalog": "npm run build -w @odontogram/dentition && node --experimental-strip-types scripts/generate-catalog.mts",
     "typecheck": "tsc -p tsconfig.json --noEmit",

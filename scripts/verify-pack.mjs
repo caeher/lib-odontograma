@@ -4,6 +4,16 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  clearStagedLicenseFiles,
+  publishPackageDirs,
+  stageLicenseFiles,
+} from "./stage-license.mjs";
+import {
+  verifySourceDistribution,
+  verifyTarball,
+  verifyTreeShaking,
+} from "./verify-distribution.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -17,7 +27,12 @@ function success(msg) {
   console.log(`\x1b[32m✔ ${msg}\x1b[0m`);
 }
 
+function clearStagedLicenses() {
+  for (const packageDir of publishPackageDirs) clearStagedLicenseFiles(packageDir);
+}
+
 function fail(msg, error) {
+  clearStagedLicenses();
   console.error(`\x1b[31m✖ ${msg}\x1b[0m`);
   if (error) console.error(error);
   process.exit(1);
@@ -41,18 +56,22 @@ async function main() {
   const tarballDir = path.join(scratchDir, "tarballs");
   fs.mkdirSync(tarballDir, { recursive: true });
 
-  log("Step 2", "Packing packages into local tarballs (.tgz)...");
+  log("Step 2", "Checking distribution policy and packing tarballs...");
+  verifySourceDistribution();
   const packages = ["core", "dentition", "svg"];
   const tarballs = {};
 
   for (const pkg of packages) {
     const pkgDir = path.join(rootDir, "packages", pkg);
+    stageLicenseFiles(pkgDir);
     const packOutput = run(`npm pack --pack-destination "${tarballDir}"`, pkgDir).trim();
     const filename = packOutput.split("\n").filter(Boolean).pop().trim();
     tarballs[pkg] = path.join(tarballDir, filename);
+    verifyTarball(tarballs[pkg], path.join(scratchDir, `extract-${pkg}`));
     log("  Packed", `@odontogram/${pkg} -> ${filename}`);
   }
-  success("All tarballs created.");
+  clearStagedLicenses();
+  success("Tarballs include exports, assets, license, and attributions.");
 
   // --------------------------------------------------------------------------
   // Verify JavaScript Consumer
@@ -80,6 +99,9 @@ async function main() {
 
   log("  Installing tarballs in JS consumer...", jsConsumerDir);
   run("npm install --no-audit --no-fund", jsConsumerDir);
+  log("  Checking tree-shaking against installed tarballs...", jsConsumerDir);
+  await verifyTreeShaking(jsConsumerDir);
+  success("Tree-shaking dropped unused core, dentition, and contract code.");
 
   const jsConsumerScript = `
 import { JSDOM } from "jsdom";

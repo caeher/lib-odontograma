@@ -1,0 +1,39 @@
+{
+  "license": "Apache-2.0",
+  "attributionFile": "docs/attributions.md",
+  "attributionSnippets": [
+    "ISO 3950",
+    "Universal Numbering System",
+    "Palmer Notation",
+    "Apache-2.0"
+  ],
+  "noticeSnippets": ["Apache License 2.0", "FDI", "FullCalendar"],
+  "packages": {
+    "@odontogram/core": {
+      "path": "packages/core",
+      "sideEffects": ["dist/style.css"],
+      "peerDependencies": {},
+      "resourceFiles": ["schema/odontogram-document.schema.json"]
+    },
+    "@odontogram/dentition": {
+      "path": "packages/dentition",
+      "sideEffects": false,
+      "peerDependencies": {},
+      "resourceFiles": [
+        "fixtures/permanent.json",
+        "fixtures/primary.json",
+        "fixtures/notations.json",
+        "fixtures/mixed-coexistence.json",
+        "fixtures/orientation.json"
+      ]
+    },
+    "@odontogram/svg": {
+      "path": "packages/svg",
+      "sideEffects": ["dist/style.css"],
+      "peerDependencies": {},
+      "sameVersionDependencies": ["@odontogram/core", "@odontogram/dentition"],
+      "resourceFiles": ["resources/template/tooth-occlusal-schematic.template.svg"],
+      "catalogManifest": "resources/catalog/manifest.json"
+    }
+  }
+}

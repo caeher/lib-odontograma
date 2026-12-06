@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Framework-independent odontogram core instance API, options, state, plugins, and hooks",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caeher/lib-odontograma.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -17,7 +25,8 @@
   },
   "files": [
     "dist",
-    "schema"
+    "schema",
+    "NOTICE"
   ],
   "sideEffects": [
     "dist/style.css"
@@ -27,6 +36,7 @@
     "npm": ">=9.0.0"
   },
   "scripts": {
+    "prepack": "node ../../scripts/stage-license.mjs",
     "build": "tsup src/index.ts --format esm --dts --clean && node --input-type=module -e \"import fs from 'node:fs'; fs.copyFileSync('src/style.css', 'dist/style.css')\"",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

@@ -7,3 +7,11 @@ coverage/
 *.log
 .env
 .env.local
+
+# Copied into each publishable package by scripts/stage-license.mjs during pack.
+packages/core/LICENSE
+packages/core/NOTICE
+packages/dentition/LICENSE
+packages/dentition/NOTICE
+packages/svg/LICENSE
+packages/svg/NOTICE
