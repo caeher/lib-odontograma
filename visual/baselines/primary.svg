@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-262 -68 524 260" width="100%" height="100%" role="img" class="odontogram-svg theme-light">
+<title>Primary</title>
+<style>
+.odontogram-svg {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      text-rendering: optimizeLegibility;
+      shape-rendering: geometricPrecision;
+      user-select: none;
+      -webkit-user-select: none;
+      
+    }
+    .odontogram-tooth-outline {
+      stroke: #999999;
+    }
+    .odontogram-surface-path {
+      stroke: #bbbbbb;
+      vector-effect: non-scaling-stroke;
+    }
+    .odontogram-tooth-label {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .odontogram-surface-label {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      fill: #6b7280;
+    }
+    .odontogram-orientation-label {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      fill: #6b7280;
+    }
+    .odontogram-midline-line {
+      stroke: #bdbdbd;
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+    }
+    .odontogram-midline-label {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      fill: #6b7280;
+    }
+    .odontogram-export-title {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .odontogram-export-legend-title {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .odontogram-export-legend-item text {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      fill: #6b7280;
+    }
+    .odontogram-missing-indicator line {
+      stroke: #e53935;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .odontogram-annotation path {
+      fill: none;
+      stroke-linecap: round;
+    }
+</style>
+<text class="odontogram-export-title" x="0" y="-46" text-anchor="middle">Primary</text>
+<text class="odontogram-orientation-label odontogram-orientation-right" x="-230" y="-12" text-anchor="start">R (Patient Right)</text>
+<text class="odontogram-orientation-label odontogram-orientation-left" x="230" y="-12" text-anchor="end">L (Patient Left)</text>
+<g class="odontogram-layer-midline">
+  <line class="odontogram-midline-line" x1="0" y1="-6" x2="0" y2="184" />
+  <text class="odontogram-midline-label" x="0" y="-12" text-anchor="middle" font-size="10">Midline</text>
+</g>
+<g class="odontogram-layer-annotations">
+</g>
+<g class="odontogram-tooth" data-tooth="51" data-presence="missing">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-238" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+    <g class="odontogram-missing-indicator">
+      <line x1="-238" y1="0" x2="-194" y2="52" />
+      <line x1="-238" y1="52" x2="-194" y2="0" />
+    </g>
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-216" y="66" text-anchor="middle" font-size="10">51</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="52" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-190" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -152 6 L -146 6 L -146 46 L -152 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -184 6 L -152 6 L -152 46 L -184 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -190 6 L -184 6 L -184 46 L -190 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -184 0 L -152 0 L -152 6 L -184 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -184 46 L -152 46 L -152 52 L -184 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-168" y="66" text-anchor="middle" font-size="10">52</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="53" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-142" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -104 6 L -98 6 L -98 46 L -104 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -136 6 L -104 6 L -104 46 L -136 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -142 6 L -136 6 L -136 46 L -142 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -136 0 L -104 0 L -104 6 L -136 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -136 46 L -104 46 L -104 52 L -136 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-120" y="66" text-anchor="middle" font-size="10">53</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="54" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-94" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -56 6 L -50 6 L -50 46 L -56 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -88 6 L -56 6 L -56 46 L -88 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -94 6 L -88 6 L -88 46 L -94 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -88 0 L -56 0 L -56 6 L -88 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -88 46 L -56 46 L -56 52 L -88 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-72" y="66" text-anchor="middle" font-size="10">54</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="55" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-46" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -8 6 L -2 6 L -2 46 L -8 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -40 6 L -8 6 L -8 46 L -40 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -46 6 L -40 6 L -40 46 L -46 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -40 0 L -8 0 L -8 6 L -40 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -40 46 L -8 46 L -8 52 L -40 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-24" y="66" text-anchor="middle" font-size="10">55</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="61" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="2" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 2 6 L 8 6 L 8 46 L 2 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 8 6 L 40 6 L 40 46 L 8 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 40 6 L 46 6 L 46 46 L 40 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 8 0 L 40 0 L 40 6 L 8 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 8 46 L 40 46 L 40 52 L 8 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="24" y="66" text-anchor="middle" font-size="10">61</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="62" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="50" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 50 6 L 56 6 L 56 46 L 50 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 56 6 L 88 6 L 88 46 L 56 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 88 6 L 94 6 L 94 46 L 88 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 56 0 L 88 0 L 88 6 L 56 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 56 46 L 88 46 L 88 52 L 56 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="72" y="66" text-anchor="middle" font-size="10">62</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="63" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="98" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 98 6 L 104 6 L 104 46 L 98 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 104 6 L 136 6 L 136 46 L 104 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 136 6 L 142 6 L 142 46 L 136 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 104 0 L 136 0 L 136 6 L 104 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 104 46 L 136 46 L 136 52 L 104 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="120" y="66" text-anchor="middle" font-size="10">63</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="64" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="146" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 146 6 L 152 6 L 152 46 L 146 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 152 6 L 184 6 L 184 46 L 152 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 184 6 L 190 6 L 190 46 L 184 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 152 0 L 184 0 L 184 6 L 152 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 152 46 L 184 46 L 184 52 L 152 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="168" y="66" text-anchor="middle" font-size="10">64</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="65" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="194" y="0" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 194 6 L 200 6 L 200 46 L 194 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 200 6 L 232 6 L 232 46 L 200 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 232 6 L 238 6 L 238 46 L 232 46 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 200 0 L 232 0 L 232 6 L 200 6 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 200 46 L 232 46 L 232 52 L 200 52 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="216" y="66" text-anchor="middle" font-size="10">65</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="85" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-238" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -200 118 L -194 118 L -194 158 L -200 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -232 118 L -200 118 L -200 158 L -232 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -238 118 L -232 118 L -232 158 L -238 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -232 158 L -200 158 L -200 164 L -232 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -232 112 L -200 112 L -200 118 L -232 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-216" y="178" text-anchor="middle" font-size="10">85</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="84" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-190" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -152 118 L -146 118 L -146 158 L -152 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -184 118 L -152 118 L -152 158 L -184 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -190 118 L -184 118 L -184 158 L -190 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -184 158 L -152 158 L -152 164 L -184 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -184 112 L -152 112 L -152 118 L -184 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-168" y="178" text-anchor="middle" font-size="10">84</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="83" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-142" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -104 118 L -98 118 L -98 158 L -104 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -136 118 L -104 118 L -104 158 L -136 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -142 118 L -136 118 L -136 158 L -142 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -136 158 L -104 158 L -104 164 L -136 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -136 112 L -104 112 L -104 118 L -136 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-120" y="178" text-anchor="middle" font-size="10">83</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="82" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-94" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -56 118 L -50 118 L -50 158 L -56 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -88 118 L -56 118 L -56 158 L -88 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -94 118 L -88 118 L -88 158 L -94 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -88 158 L -56 158 L -56 164 L -88 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -88 112 L -56 112 L -56 118 L -88 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-72" y="178" text-anchor="middle" font-size="10">82</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="81" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="-46" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M -8 118 L -2 118 L -2 158 L -8 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -40 118 L -8 118 L -8 158 L -40 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -46 118 L -40 118 L -40 158 L -46 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -40 158 L -8 158 L -8 164 L -40 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M -40 112 L -8 112 L -8 118 L -40 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="-24" y="178" text-anchor="middle" font-size="10">81</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="75" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="2" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 2 118 L 8 118 L 8 158 L 2 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 8 118 L 40 118 L 40 158 L 8 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 40 118 L 46 118 L 46 158 L 40 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 8 158 L 40 158 L 40 164 L 8 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 8 112 L 40 112 L 40 118 L 8 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="24" y="178" text-anchor="middle" font-size="10">75</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="74" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="50" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 50 118 L 56 118 L 56 158 L 50 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 56 118 L 88 118 L 88 158 L 56 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 88 118 L 94 118 L 94 158 L 88 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 56 158 L 88 158 L 88 164 L 56 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 56 112 L 88 112 L 88 118 L 56 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="72" y="178" text-anchor="middle" font-size="10">74</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="73" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="98" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 98 118 L 104 118 L 104 158 L 98 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 104 118 L 136 118 L 136 158 L 104 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 136 118 L 142 118 L 142 158 L 136 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 104 158 L 136 158 L 136 164 L 104 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 104 112 L 136 112 L 136 118 L 104 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="120" y="178" text-anchor="middle" font-size="10">73</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="72" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="146" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 146 118 L 152 118 L 152 158 L 146 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 152 118 L 184 118 L 184 158 L 152 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 184 118 L 190 118 L 190 158 L 184 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 152 158 L 184 158 L 184 164 L 152 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 152 112 L 184 112 L 184 118 L 152 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="168" y="178" text-anchor="middle" font-size="10">72</text>
+  </g>
+</g>
+<g class="odontogram-tooth" data-tooth="71" data-presence="present">
+  <g class="odontogram-layer-anatomy">
+    <rect class="odontogram-tooth-outline" x="194" y="112" width="44" height="52" rx="4" fill="#f5f5f5" stroke-width="1" />
+  </g>
+  <g class="odontogram-layer-interaction">
+    <path class="odontogram-surface-path" d="M 194 118 L 200 118 L 200 158 L 194 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 200 118 L 232 118 L 232 158 L 200 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 232 118 L 238 118 L 238 158 L 232 158 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 200 158 L 232 158 L 232 164 L 200 164 Z" fill="#e0e0e0" stroke-width="0.5" />
+    <path class="odontogram-surface-path" d="M 200 112 L 232 112 L 232 118 L 200 118 Z" fill="#e0e0e0" stroke-width="0.5" />
+  </g>
+  <g class="odontogram-layer-labels">
+    <text class="odontogram-tooth-label" x="216" y="178" text-anchor="middle" font-size="10">71</text>
+  </g>
+</g>
+</svg>

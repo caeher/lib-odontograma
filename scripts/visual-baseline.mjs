@@ -4,10 +4,12 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateStandaloneSvg } from "@odontogram/svg";
+import { JSDOM } from "jsdom";
+import { generateStandaloneSvg, getPrintMarkup } from "@odontogram/svg";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const baselineDir = path.join(rootDir, "visual", "baselines");
+const fixtureDir = path.join(rootDir, "quality", "fixtures");
 
 const styleFiles = ["packages/core/src/style.css", "packages/svg/src/style.css"];
 
@@ -20,6 +22,23 @@ const modMark = {
   tooth: "16",
   surfaces: ["M", "O", "D"],
 };
+
+function loadFixture(name) {
+  return JSON.parse(fs.readFileSync(path.join(fixtureDir, `${name}.json`), "utf8"));
+}
+
+function bridgeSymbol(context) {
+  const drawn = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const d = context.targets
+    .map((target, index) => `${index === 0 ? "M" : "L"} ${target.x} ${target.y - 10}`)
+    .join(" ");
+  drawn.setAttribute("d", d);
+  drawn.setAttribute("fill", "none");
+  drawn.setAttribute("stroke", context.color);
+  drawn.setAttribute("stroke-width", "2");
+  drawn.setAttribute("data-symbol", "bridge-arc");
+  context.element.appendChild(drawn);
+}
 
 const scenes = [
   {
@@ -42,6 +61,51 @@ const scenes = [
     },
     options: { theme: "light", title: "Quadrant 1" },
   },
+  {
+    file: "permanent.svg",
+    state: loadFixture("permanent"),
+    options: { theme: "light", title: "Permanent" },
+  },
+  {
+    file: "primary.svg",
+    state: loadFixture("primary"),
+    options: { theme: "light", title: "Primary" },
+  },
+  {
+    file: "mixed.svg",
+    state: loadFixture("mixed"),
+    options: { theme: "light", title: "Mixed" },
+  },
+  {
+    file: "permanent-dark.svg",
+    state: loadFixture("permanent"),
+    options: { theme: "dark", title: "Permanent dark" },
+  },
+  {
+    file: "symbols.svg",
+    state: loadFixture("symbols"),
+    options: {
+      theme: "light",
+      title: "Symbols",
+      legend: {
+        label: "Symbols",
+        items: [{ type: "bridge", status: "planned", label: "Bridge", color: "#6d4c41" }],
+      },
+    },
+    extra: {
+      getSymbol(type) {
+        if (type !== "bridge") return undefined;
+        return { id: "bridge-arc", markTypes: ["bridge"], render: bridgeSymbol };
+      },
+    },
+    symbol: true,
+  },
+  {
+    file: "print-permanent.html",
+    kind: "print",
+    state: loadFixture("permanent"),
+    printOptions: { title: "Permanent chart", subtitle: "Print fixture", theme: "print" },
+  },
 ];
 
 function normalizeNewlines(text) {
@@ -53,12 +117,35 @@ function hashStyle(relativePath) {
   return crypto.createHash("sha256").update(text).digest("hex");
 }
 
-function renderScene(scene) {
-  const svg = normalizeNewlines(generateStandaloneSvg(scene.state, scene.options, {}, {}));
-  if (!svg.includes("<svg")) {
-    throw new Error(`${scene.file} did not render an SVG document`);
+function withDocument(render) {
+  const dom = new JSDOM("<!DOCTYPE html><html><body></body></html>");
+  const previousDocument = globalThis.document;
+  const previousSvg = globalThis.SVGElement;
+  globalThis.document = dom.window.document;
+  globalThis.SVGElement = dom.window.SVGElement;
+  try {
+    return render();
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+    if (previousSvg === undefined) delete globalThis.SVGElement;
+    else globalThis.SVGElement = previousSvg;
   }
-  return svg.endsWith("\n") ? svg : `${svg}\n`;
+}
+
+function renderScene(scene) {
+  const produce = () => {
+    const body =
+      scene.kind === "print"
+        ? getPrintMarkup({ state: scene.state }, scene.printOptions)
+        : generateStandaloneSvg(scene.state, scene.options, {}, scene.extra ?? {});
+    const text = normalizeNewlines(body);
+    if (!text.includes("<svg")) {
+      throw new Error(`${scene.file} did not render an SVG document`);
+    }
+    return text.endsWith("\n") ? text : `${text}\n`;
+  };
+  return scene.symbol ? withDocument(produce) : produce();
 }
 
 function currentBaselines() {
@@ -101,6 +188,14 @@ function checkBaselines() {
     if (!(file in current.styles)) {
       failed = true;
       console.error(`Stale style baseline: ${file}`);
+    }
+  }
+  const expected = new Set(scenes.map((scene) => scene.file));
+  for (const entry of fs.readdirSync(baselineDir)) {
+    if (entry === "styles.json") continue;
+    if (!expected.has(entry)) {
+      failed = true;
+      console.error(`Stale visual baseline: visual/baselines/${entry}`);
     }
   }
   for (const [file, svg] of Object.entries(current.rendered)) {
