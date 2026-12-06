@@ -58,7 +58,7 @@ async function main() {
 
   log("Step 2", "Checking distribution policy and packing tarballs...");
   verifySourceDistribution();
-  const packages = ["core", "dentition", "svg", "angular"];
+  const packages = ["core", "dentition", "svg", "angular", "vue"];
   const tarballs = {};
 
   for (const pkg of packages) {
