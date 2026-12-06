@@ -27,7 +27,9 @@ Run these checks on a published release candidate, record the browser version an
 | Firefox | current and ESR      | Same checks, plus the NVDA pass                                                               | not run |
 | Safari  | current and previous | Same checks, plus the VoiceOver pass                                                          | not run |
 
-Touch targets are judged at the example chart size. A failure in any cell blocks 1.0.
+Touch targets are judged at the example chart size. A failure in any cell blocks 1.0. The manual results in this table are still not recorded.
+
+Automated coverage for issue #32 is separate from that manual pass. `npm test` runs model and validation checks, API state checks, notation and view adapter contracts, mounted marking with undo/redo, performance budgets, and mount/unmount leak checks. `npm run visual:check` compares the permanent, primary, and mixed fixtures and the SVG, symbol, theme, view, and print snapshots. `npm run test:bundle` checks gzip limits of the built entries after `npm run build`. `npm run test:browsers` runs the same marking, undo/redo, anatomy, text-equivalent, and touch scenario on Chromium, Firefox, and WebKit. Install those browsers locally with `npx playwright install chromium firefox webkit` before the first run. None of these commands freezes the public API or publishes 1.0.
 
 ## Approved examples
 
@@ -48,7 +50,7 @@ An example is approved when `npm run build -w <package>` succeeds, the example i
 - [ ] Manual accessibility review recorded for NVDA and VoiceOver
 - [ ] Browser matrix results recorded for Chrome, Edge, Firefox, and Safari
 - [ ] Examples vanilla, controls, and svg-gallery approved for 1.0
-- [ ] Visual-regression and performance suites from issue #32 running in CI
+- [x] Visual-regression and performance suites from issue #32 running in CI
 
 <!-- /release-blockers -->
 

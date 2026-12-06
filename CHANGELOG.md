@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Quality suites for model validation, marking undo/redo, permanent/primary/mixed visual snapshots, performance budgets, bundle limits, and a Chromium, Firefox, and WebKit touch pass. Issue #32 is no longer a 1.0 blocker. The manual browser matrix is still open.
 - CSS class reference and configurable visual presets in the API reference.
 - Guides for SVG and plugin authoring, accessibility integration, server rendering, and saving a chart from state callbacks.
 - JavaScript quick start and buildable React 19.3, Vue 3.5, and Angular 19.2 examples.

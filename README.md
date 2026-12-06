@@ -96,6 +96,8 @@ npm run format:check # Verify code formatting with Prettier
 npm run verify:pack  # Pack packages into tarballs and verify JS + TS consumers
 npm run api:check    # Compare public exports with the reviewed snapshot
 npm run visual:check # Compare rendered SVG and styles with the visual baselines
+npm run test:bundle  # Check gzip size limits after a build
+npm run test:browsers # Chromium, Firefox, and WebKit marking and touch scenario
 npm run release:check # Print open 1.0 blockers
 npm run validate:svg # Contract validation (template, fixtures, catalog)
 npm run gallery      # SVG catalog review UI (Vite)
