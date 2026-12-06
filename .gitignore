@@ -4,6 +4,7 @@ dist/
 .DS_Store
 coverage/
 .vite/
+.angular/
 *.log
 .env
 .env.local

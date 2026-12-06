@@ -1,0 +1,24 @@
+@import "@odontogram/core/style.css";
+@import "@odontogram/svg/style.css";
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 2rem;
+  color: #1c2430;
+  background: #f4f1ea;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+p {
+  max-width: 40rem;
+}
+
+main > div {
+  background: #fff;
+  border: 1px solid #e4ddd2;
+  border-radius: 12px;
+  padding: 1rem;
+}
