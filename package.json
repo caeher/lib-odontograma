@@ -30,13 +30,16 @@
     "visual:check": "node scripts/visual-baseline.mjs --check",
     "visual:snapshot": "node scripts/visual-baseline.mjs --write",
     "test:bundle": "node scripts/check-bundle-budget.mjs",
+    "test:browsers": "node scripts/browser-matrix.mjs",
     "release:check": "node scripts/check-release-ready.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.10.2",
+    "esbuild": "^0.28.2",
     "eslint": "^10.10.0",
     "jsdom": "^25.0.1",
+    "playwright": "^1.65.2",
     "prettier": "^3.9.6",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
