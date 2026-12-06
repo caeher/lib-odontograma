@@ -1,4 +1,5 @@
 import { OdontogramValidationError, VALIDATION_CODES } from "./errors.js";
+import { assertSafeImportValue } from "./import-guard.js";
 import { deepClone, validateOdontogramState } from "./validation.js";
 import { normalizeMarks } from "./marks.js";
 import type {
@@ -148,6 +149,7 @@ export function migrateOdontogramDocument(
     );
   }
 
+  assertSafeImportValue(rawDoc);
   const doc = deepClone(rawDoc) as Record<string, unknown>;
   const rawVersion = doc.schemaVersion;
 
@@ -530,6 +532,8 @@ export function importOdontogramDocument(
       VALIDATION_CODES.ERR_INVALID_DOCUMENT,
     );
   }
+
+  assertSafeImportValue(rawDoc);
 
   // 1. Run migrations if necessary
   const migrationResult = migrateOdontogramDocument(

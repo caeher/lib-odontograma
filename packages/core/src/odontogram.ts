@@ -22,6 +22,7 @@ import {
   validateOdontogramState,
   validateOptions,
 } from "./validation.js";
+import { assertSafeImportValue } from "./import-guard.js";
 import { renderLegend, renderToolbar } from "./controls.js";
 import { getLocaleDirection, getLocaleText } from "./locale.js";
 import { assertPluginApiCompatible, satisfiesVersion } from "./plugin.js";
@@ -174,6 +175,7 @@ export class Odontogram {
 
     const initialData = options.initialData ?? options.data;
     if (initialData) {
+      assertSafeImportValue(initialData);
       if (
         typeof initialData === "object" &&
         initialData !== null &&
@@ -1201,6 +1203,7 @@ export class Odontogram {
     }
 
     // Clone input to prevent caller mutations during evaluation
+    assertSafeImportValue(state);
     const clonedInput = deepClone(state);
     const nextView = clonedInput.view ?? this.state.view;
     const nextMarks =

@@ -6,6 +6,7 @@
       "export": ".",
       "source": "packages/core/src/index.ts",
       "names": [
+        "assertSafeImportValue",
         "compareSemver",
         "CONTROLLED_MODE_EXAMPLE",
         "createDefaultState",
@@ -34,6 +35,7 @@
         "getMarkTargetSurfaces",
         "getMarkTargetTeeth",
         "getToothPresence",
+        "IMPORT_LIMITS",
         "importOdontogramDocument",
         "isComplexTarget",
         "isDeepEqual",

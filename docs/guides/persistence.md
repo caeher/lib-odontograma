@@ -36,7 +36,7 @@ chart.addMark({
 
 `markClean()` sets the baseline used by `isDirty()` and `hasPendingEdits()`. Call it after the host has accepted the snapshot. `refetch()` refuses to replace a dirty chart unless `force` is set.
 
-To load on the next visit, pass the stored document as `initialData`, or call `importDocument` once the instance exists. `importDocument` validates before it replaces state. A rejected document leaves the previous revision untouched.
+To load on the next visit, pass the stored document as `initialData`, or call `importDocument` once the instance exists. `importDocument` validates before it replaces state. It also rejects prototype keys (`__proto__`, `constructor`, `prototype`), circular values, and documents past `IMPORT_LIMITS` from `@odontogram/core`. A rejection leaves the previous revision untouched and does not echo the document in the error.
 
 ```ts
 const saved = charts.get(chartId);

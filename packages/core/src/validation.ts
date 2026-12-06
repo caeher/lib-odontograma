@@ -141,6 +141,8 @@ const KNOWN_OPTION_KEYS = new Set<keyof OdontogramOptions>([
   "dataLoadDidFail",
 ]);
 
+const CLONE_BLOCKED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 /** Deeply clones any serializable object to prevent consumer mutation leakage. */
 export function deepClone<T>(val: T): T {
   if (val === null || typeof val !== "object") {
@@ -149,9 +151,16 @@ export function deepClone<T>(val: T): T {
   if (Array.isArray(val)) {
     return val.map((item) => deepClone(item)) as unknown as T;
   }
+  const source = val as Record<string, unknown>;
   const copy: Record<string, unknown> = {};
-  for (const key of Object.keys(val as Record<string, unknown>)) {
-    copy[key] = deepClone((val as Record<string, unknown>)[key]);
+  for (const key of Object.keys(source)) {
+    if (CLONE_BLOCKED_KEYS.has(key)) continue;
+    Object.defineProperty(copy, key, {
+      value: deepClone(source[key]),
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
   return copy as T;
 }

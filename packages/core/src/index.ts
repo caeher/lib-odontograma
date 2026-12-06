@@ -47,6 +47,7 @@ export {
   unregisterValidNotation,
   isValidNotationOption,
 } from "./validation.js";
+export { IMPORT_LIMITS, assertSafeImportValue } from "./import-guard.js";
 export {
   CURRENT_SCHEMA_VERSION,
   DEFAULT_DOCUMENT_SCHEMA_URI,
