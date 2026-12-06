@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@odontogram/core": "0.1.0",
+    "@odontogram/react": "0.1.0",
     "@odontogram/svg": "0.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

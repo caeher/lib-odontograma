@@ -1,0 +1,54 @@
+{
+  "name": "@odontogram/react",
+  "version": "0.1.0",
+  "description": "React adapter for one odontogram instance, with props, callbacks, and unmount cleanup",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caeher/lib-odontograma.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "odontogram": {
+    "role": "adapter"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/stage-license.mjs",
+    "build": "tsc -p tsconfig.lib.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "@odontogram/core": "0.1.0"
+  },
+  "devDependencies": {
+    "@odontogram/core": "0.1.0",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5.7.2"
+  }
+}
