@@ -45,3 +45,4 @@ export {
 } from "./parse-metadata.js";
 
 export { validateToothSvg } from "./validate-tooth-svg.js";
+export { TOOTH_SVG_SECURITY_POLICY, sanitizeSvgElement, sanitizeToothSvg } from "./security.js";

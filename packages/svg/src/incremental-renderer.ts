@@ -1,4 +1,5 @@
 import type {
+  CustomContent,
   OdontographicMark,
   SurfaceId,
   ToothId,
@@ -34,6 +35,7 @@ import {
   SVG_CONTRACT_VERSION,
   parseSvgMarkup,
   prefixElementIds,
+  sanitizeSvgElement,
   validateToothSvg,
 } from "./contract/index.js";
 
@@ -1496,6 +1498,7 @@ export class IncrementalSvgRenderer {
         });
         const resourcePrefix = `${this.instanceId}tooth-${tooth}-resource-`;
         const resource = parseSvgMarkup(prefixedMarkup);
+        sanitizeSvgElement(resource);
         const resourceAnatomy = resource.querySelector(`#${resourcePrefix}layer-anatomy`);
         if (resourceAnatomy) {
           const resourceSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1536,10 +1539,11 @@ export class IncrementalSvgRenderer {
     return toothGroup;
   }
 
-  private appendCustomContent(
-    parent: Element,
-    content: import("@odontogram/core").CustomContent,
-  ): void {
+  /**
+   * Strings are untrusted data and become text nodes. Nodes are trusted
+   * application objects and are cloned. Markup strings are not parsed.
+   */
+  private appendCustomContent(parent: Element, content: CustomContent): void {
     const wrapper = document.createElementNS("http://www.w3.org/2000/svg", "g");
     wrapper.setAttribute("class", "odontogram-custom-content");
     wrapper.setAttribute("data-odontogram-custom-content", "true");

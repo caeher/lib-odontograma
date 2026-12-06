@@ -15,7 +15,7 @@ Everything in an extension stays inside the odontogram: geometry, marks, symbols
 npm run validate:svg -- path/to/tooth.svg
 ```
 
-A host can pass one validated file without publishing a catalog. Keys are canonical FDI ids. Invalid markup uses the built-in schematic unless `toothResourceFallback` is `"error"`.
+A host can pass one validated file without publishing a catalog. Keys are canonical FDI ids. The renderer treats that markup as untrusted: it must pass the [SVG security policy](../svg-contract.md#security), and the anatomy is sanitized again before it is embedded. Invalid markup uses the built-in schematic unless `toothResourceFallback` is `"error"`. The error names rule ids only.
 
 ```ts
 import { readFileSync } from "node:fs";

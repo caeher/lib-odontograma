@@ -39,6 +39,7 @@ describe("validateToothSvg", () => {
     const result = validateToothSvg(readFixture("invalid-script.svg"));
     expect(result.valid).toBe(false);
     expect(result.ruleIds).toContain("contract.security.no-script");
+    expect(result.issues.map((issue) => issue.message).join(" ")).not.toContain("alert(1)");
   });
 
   it("rejects wrong viewBox", () => {

@@ -5,6 +5,7 @@ import {
   REQUIRED_ANCHOR_IDS,
 } from "./constants.js";
 import { parseSvgMarkup } from "./instance-ids.js";
+import { securityIssues } from "./security.js";
 import {
   extractSurfaceBindings,
   expectedSurfacesForToothClass,
@@ -17,8 +18,6 @@ import type {
   ToothSvgValidationOptions,
   ToothSvgValidationResult,
 } from "./types.js";
-
-const EXTERNAL_URI = /(?:https?:|ftp:|\/\/|data:(?!image\/(?:png|jpeg|jpg|gif|webp|svg\+xml)))/i;
 
 /**
  * Validate a single-tooth SVG resource against the odontogram SVG contract.
@@ -42,10 +41,10 @@ export function validateToothSvg(
   let root: Element;
   try {
     root = parseSvgMarkup(svgMarkup) as unknown as Element;
-  } catch (error) {
+  } catch {
     issues.push({
       ruleId: "contract.root-element",
-      message: error instanceof Error ? error.message : "Failed to parse SVG",
+      message: "Failed to parse SVG",
       severity: "error",
     });
     return finalize(issues);
@@ -127,60 +126,13 @@ function validateViewBox(
 }
 
 function validateSecurity(root: Element, issues: ToothSvgValidationIssue[]): void {
-  if (root.querySelector("script")) {
+  for (const finding of securityIssues(root)) {
     issues.push({
-      ruleId: "contract.security.no-script",
-      message: "SVG must not contain script elements",
+      ruleId: finding.ruleId,
+      message: finding.message,
+      elementId: finding.elementId,
       severity: "error",
     });
-  }
-
-  for (const el of root.querySelectorAll("*")) {
-    for (const attr of el.attributes) {
-      const name = attr.name.toLowerCase();
-      const value = attr.value.trim();
-      if (name.startsWith("on")) {
-        issues.push({
-          ruleId: "contract.security.no-script",
-          message: `Disallowed event handler attribute ${name}`,
-          elementId: el.getAttribute("id") ?? undefined,
-          severity: "error",
-        });
-      }
-      if (name === "href" || name === "xlink:href") {
-        if (value && !value.startsWith("#") && EXTERNAL_URI.test(value)) {
-          issues.push({
-            ruleId: "contract.security.no-external-refs",
-            message: `External href is not allowed: ${value}`,
-            elementId: el.getAttribute("id") ?? undefined,
-            severity: "error",
-          });
-        }
-      }
-      if (name === "style" && /@import|url\(\s*['"]?https?:/i.test(value)) {
-        issues.push({
-          ruleId: "contract.security.no-external-refs",
-          message: "External references in inline style are not allowed",
-          elementId: el.getAttribute("id") ?? undefined,
-          severity: "error",
-        });
-      }
-    }
-  }
-
-  for (const el of root.querySelectorAll("image, use, feImage")) {
-    const href =
-      el.getAttribute("href") ??
-      el.getAttribute("xlink:href") ??
-      el.getAttributeNS("http://www.w3.org/1999/xlink", "href");
-    if (href && !href.startsWith("#") && EXTERNAL_URI.test(href)) {
-      issues.push({
-        ruleId: "contract.security.no-external-refs",
-        message: `External resource reference is not allowed on ${el.localName}`,
-        elementId: el.getAttribute("id") ?? undefined,
-        severity: "error",
-      });
-    }
   }
 }
 

@@ -100,11 +100,14 @@ Prefixes must be non-empty and unique per mounted instance (e.g. `t16-`, `inst-a
 
 ## Security
 
-Resources must be safe for inline embedding:
+Configurable tooth SVG is untrusted markup. `validateToothSvg` rejects it, and `sanitizeToothSvg` / `sanitizeSvgElement` remove the same constructs before a resource is embedded. The closed policy is `TOOTH_SVG_SECURITY_POLICY`:
 
-- **No** `<script>` elements or `on*` event attributes.
-- **No** external references (`http:`, `https:`, `//`, or non-image `data:`) in `href`, `xlink:href`, `image`, `use`, or `@import` in styles.
-- Validator rule ids: `contract.security.no-script`, `contract.security.no-external-refs`.
+- **No** `<script>` or SVG `<handler>` elements, `on*` event attributes, or `javascript:` / `vbscript:` / active `data:` URLs (including `data:image/svg+xml`).
+- **No** `<foreignObject>`, `<iframe>`, `<embed>`, or `<object>`.
+- **No** external links or resources. `href`, `xlink:href`, and `src` must be fragment identifiers (`#id`). `<image>` may also use a raster data image (`png`, `jpeg`, `gif`, `webp`).
+- **No** `@import`, CSS `expression()`, or `url()` values other than `url(#id)` in presentation attributes.
+- Validator rule ids: `contract.security.no-script`, `contract.security.no-foreign-object`, `contract.security.no-external-refs`.
+- Security messages name the element or attribute. They do not echo the rejected URL or script text.
 
 ## Optimization preserve list
 
@@ -147,8 +150,9 @@ Stable **`ruleId`** values include:
 | `contract.root-element`              | Parseable SVG root                 |
 | `contract.viewbox`                   | viewBox matches metadata / default |
 | `contract.metadata.version`          | Sidecar version mismatch           |
-| `contract.security.no-script`        | Scripts or event handlers          |
-| `contract.security.no-external-refs` | External URLs                      |
+| `contract.security.no-script`         | Scripts, event handlers, or script URLs |
+| `contract.security.no-foreign-object` | `foreignObject` or embedded HTML    |
+| `contract.security.no-external-refs`  | External links or resources         |
 | `contract.layers.present`            | Required layers exist              |
 | `contract.layers.order`              | Layer order on root                |
 | `contract.ids.unique`                | Duplicate ids                      |

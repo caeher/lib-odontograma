@@ -55,6 +55,7 @@ export type ToothSvgRuleId =
   | "contract.viewbox"
   | "contract.metadata.version"
   | "contract.security.no-script"
+  | "contract.security.no-foreign-object"
   | "contract.security.no-external-refs"
   | "contract.layers.present"
   | "contract.layers.order"

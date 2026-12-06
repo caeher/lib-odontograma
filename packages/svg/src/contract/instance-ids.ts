@@ -108,7 +108,7 @@ export function parseSvgMarkup(markup: string): SVGSVGElement {
   }
   const parserError = doc.querySelector("parsererror");
   if (parserError) {
-    throw new Error(`Invalid SVG: ${parserError.textContent ?? "parser error"}`);
+    throw new Error("Invalid SVG: the markup could not be parsed");
   }
   return root as unknown as SVGSVGElement;
 }
