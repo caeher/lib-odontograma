@@ -1,5 +1,23 @@
 # API Reference
 
+This page documents the public odontogram API: options, methods, callbacks, types, CSS, plugins, SVG, numbering, JSON documents, and the state model. The library records teeth, surfaces, marks, and presentation. It does not store patients, appointments, billing, or diagnoses. Colors, notation, locale, and zoom are configurable visual settings; they are not a separate theme package.
+
+| Topic          | Section                                                                 |
+| -------------- | ----------------------------------------------------------------------- |
+| Options        | [OdontogramOptions](#odontogramoptions)                                 |
+| Methods        | [Methods](#methods)                                                     |
+| Callbacks      | [Callbacks](#callbacks)                                                 |
+| Types          | [Types](#types)                                                         |
+| CSS            | [CSS](#css)                                                             |
+| Plugins        | [createPlugin](#createplugin)                                           |
+| SVG            | [Contract](#odontogramsvgcontract) and [catalog](#odontogramsvgcatalog) |
+| Numbering      | [Notation adapters](#notation-adapters)                                 |
+| JSON           | [JSON schema](#json-schema-specification)                               |
+| State model    | [OdontogramState](#odontogramstate)                                     |
+| Visual presets | [Visual presets](#visual-presets)                                       |
+
+Practical guides: [quick start](quickstart.md), [SVG and plugins](guides/svg-and-plugins.md), [accessibility](guides/accessibility.md), [server rendering](guides/ssr.md), and [persistence](guides/persistence.md).
+
 ## Odontogram
 
 ### Constructor
@@ -1062,6 +1080,60 @@ Selection in `@odontogram` is strictly model-driven and decoupled from the activ
 - Programmatic selections targeting teeth outside the current active view are committed directly to `state.selection` without error.
 
 ---
+
+## CSS
+
+Import the host stylesheet and the SVG stylesheet. Both are side-effect entry points. JavaScript imports can be tree-shaken without pulling CSS into an unused bundle.
+
+```ts
+import "@odontogram/core/style.css";
+import "@odontogram/svg/style.css";
+```
+
+`@odontogram/core/style.css` lays out the host, toolbar, legend, and print frame. `@odontogram/svg/style.css` styles the schematic chart, focus ring, visually hidden text equivalent, and standalone export text. Consumer rules can follow these class names. `toothClassNames` and `surfaceClassNames` append extra classes on `.odontogram-tooth` and `.odontogram-surface`. The renderer also sets SVG presentation attributes such as `fill`; a normal author stylesheet overrides those attributes.
+
+| Class                                                                                                                                                                                                                                         | Role                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `.odontogram-host`                                                                                                                                                                                                                            | Instance root. `.odontogram-layout-horizontal` is used when the toolbar is on the left or right.             |
+| `.odontogram-view`                                                                                                                                                                                                                            | Chart viewport inside the host.                                                                              |
+| `.odontogram-toolbar`, `.odontogram-toolbar-group`                                                                                                                                                                                            | Integrated controls. Left and right positions add `.odontogram-toolbar-left` or `.odontogram-toolbar-right`. |
+| `.odontogram-legend`, `.odontogram-legend-symbol`                                                                                                                                                                                             | Generated symbol legend.                                                                                     |
+| `.odontogram-svg`                                                                                                                                                                                                                             | Chart SVG. Standalone export adds `.theme-dark` when the export theme is dark.                               |
+| `.odontogram-arch`, `.odontogram-quadrant`, `.odontogram-quadrant-1` … `.odontogram-quadrant-8`                                                                                                                                               | Arch and quadrant groups.                                                                                    |
+| `.odontogram-tooth`, `.odontogram-tooth-outline`, `.odontogram-tooth-label`, `.odontogram-tooth-resource`                                                                                                                                     | One tooth, its outline, notation label, and optional embedded resource.                                      |
+| `.odontogram-surface`, `.odontogram-surface-M` (and `O`, `I`, `D`, `B`, `L`), `.odontogram-surface-path`                                                                                                                                      | Clinical surface group and its path.                                                                         |
+| `.odontogram-layer-anatomy`, `.odontogram-layer-interaction`, `.odontogram-layer-focus`, `.odontogram-layer-marks`, `.odontogram-layer-labels`, `.odontogram-layer-orientation`, `.odontogram-layer-midline`, `.odontogram-layer-annotations` | Layer groups inside a tooth or the chart.                                                                    |
+| `.odontogram-focus-ring`, `.odontogram-sr-only`                                                                                                                                                                                               | Keyboard focus treatment and the visually hidden text equivalent.                                            |
+| `.odontogram-missing-indicator`, `.odontogram-annotation`                                                                                                                                                                                     | Missing-tooth mark and multi-tooth annotation geometry.                                                      |
+| `.odontogram-custom-content`                                                                                                                                                                                                                  | Nodes returned by content hooks.                                                                             |
+| `.odontogram-print-container`, `.odontogram-print-title`, `.odontogram-print-subtitle`, `.odontogram-print-legend`                                                                                                                            | Print markup from `getPrintMarkup()` and `print()`.                                                          |
+| `.odontogram-export-title`, `.odontogram-export-subtitle`, `.odontogram-export-legend`                                                                                                                                                        | Title and legend inside a standalone SVG.                                                                    |
+
+Print styles hide `.odontogram-toolbar` and keep chart colors with `print-color-adjust: exact`.
+
+## Visual presets
+
+A visual preset is a named bag of `OdontogramVisualSettings` that the host applies with `setOption`. The library does not ship preset themes. These fields round-trip through `exportDocument({ includeVisualSettings: true })` and `importDocument` when `applyVisualSettings` is left at its default:
+
+`notation`, `locale`, `showOrientationLabels`, `showMidline`, `toothColor`, `surfaceColor`, `selectionColor`, `markColors`, `statusColors`, `fitToContainer`, `minZoom`, `maxZoom`.
+
+```ts
+const clinical = {
+  toothColor: "#f7f4ef",
+  surfaceColor: "#e7e1d8",
+  selectionColor: "#90caf9",
+  markColors: { caries: "#c62828", restoration: "#1565c0" },
+  statusColors: { planned: "#ef6c00", completed: "#2e7d32" },
+};
+
+chart.setOption("toothColor", clinical.toothColor);
+chart.setOption("surfaceColor", clinical.surfaceColor);
+chart.setOption("selectionColor", clinical.selectionColor);
+chart.setOption("markColors", clinical.markColors);
+chart.setOption("statusColors", clinical.statusColors);
+```
+
+Per-tooth and per-surface classes are separate from this color bag. Use `toothClassNames` and `surfaceClassNames` when one tooth or one surface needs its own rule. The interactive gallery in `examples/gallery` applies both.
 
 ## Dentition model (`@odontogram/dentition`)
 
