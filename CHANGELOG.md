@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- CSS class reference and configurable visual presets in the API reference.
+- Guides for SVG and plugin authoring, accessibility integration, server rendering, and saving a chart from state callbacks.
+- JavaScript quick start and buildable React 19.3, Vue 3.5, and Angular 19.2 examples.
+- Interactive gallery for dentitions, per-tooth and per-surface styles, symbols, editing, read-only mode, localization, export, and visual presets.
+- 1.0 criteria record that the issue #33 documentation and gallery are present. The public API is not frozen.
 - Continuous integration runs typecheck, lint, tests, build, SVG validation, public API review, visual baseline review, and tarball installation checks.
 - Reviewed public API snapshot and visual baselines. Changes to either surface fail CI until the committed artifact is updated.
 - SemVer, changelog, deprecation, and cross-package compatibility policy.

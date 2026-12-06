@@ -4,7 +4,9 @@ Version `1.0.0` is not tagged and not published from this change. The [publish w
 
 ## Documented API
 
-The current public surface is described in [api.md](api.md) and listed for review in [`api/public-api.json`](../api/public-api.json). That is the 0.1 reference, not a frozen 1.0 contract. Issue #33 (API documentation and an interactive gallery) is still open, so this criterion is not met.
+The public surface is described in [api.md](api.md): options, methods, callbacks, types, CSS, plugins, SVG, numbering, JSON documents, the state model, and visual presets. [quickstart.md](quickstart.md) has JavaScript and TypeScript quick starts and React, Vue, and Angular examples pinned to the versions those examples build with. Guides cover [SVG and plugins](guides/svg-and-plugins.md), [accessibility](guides/accessibility.md), [server rendering](guides/ssr.md), and [persistence through callbacks](guides/persistence.md). The interactive gallery is `examples/gallery`.
+
+Issue #33 delivered that documentation and gallery. The export list in [`api/public-api.json`](../api/public-api.json) is still the 0.1 reference. It is not a frozen 1.0 contract, so this criterion is not met.
 
 ## Dental review of resources
 
@@ -41,7 +43,7 @@ An example is approved when `npm run build -w <package>` succeeds, the example i
 
 <!-- release-blockers -->
 
-- [ ] Public API frozen for 1.0 and issue #33 closed
+- [ ] Public API frozen for 1.0
 - [ ] Dental professional sign-off recorded in docs/dental-review.md
 - [ ] Manual accessibility review recorded for NVDA and VoiceOver
 - [ ] Browser matrix results recorded for Chrome, Edge, Firefox, and Safari

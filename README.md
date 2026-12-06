@@ -70,7 +70,12 @@ odontogram.setState({
 - [Use cases](docs/use-cases.md) — what this library does and does not do
 - [Architecture](docs/architecture.md) — layer boundaries, packaging, and dependency rules
 - [Feature matrix](docs/feature-matrix.md) — compatibility across packages
-- [API reference](docs/api.md) — constructor, methods, options, state, hooks
+- [API reference](docs/api.md) — constructor, methods, options, state, hooks, CSS, JSON, visual presets
+- [Quick start](docs/quickstart.md) — JavaScript, TypeScript, React, Vue, and Angular
+- [SVG and plugins](docs/guides/svg-and-plugins.md) — tooth drawings and extensions
+- [Accessibility integration](docs/guides/accessibility.md) — host responsibilities
+- [Server rendering](docs/guides/ssr.md) — mount the chart in the browser
+- [Persistence](docs/guides/persistence.md) — save documents from callbacks
 - [Versioning and compatibility](docs/versioning.md) — SemVer, deprecation, and package compatibility
 - [Changelog](CHANGELOG.md) — user-visible changes
 - [Publishing](docs/publishing.md) — provenance workflow and installation smoke tests
@@ -96,10 +101,15 @@ npm run validate:svg # Contract validation (template, fixtures, catalog)
 npm run gallery      # SVG catalog review UI (Vite)
 ```
 
-Run vanilla example locally:
+Run an example locally:
 
 ```bash
-cd examples/vanilla && npm run dev
+npm run dev -w odontogram-vanilla-example
+npm run dev -w odontogram-javascript-example
+npm run dev -w odontogram-react-example
+npm run dev -w odontogram-vue-example
+npm run dev -w odontogram-angular-example
+npm run dev -w odontogram-gallery
 ```
 
 ## License and Attributions
