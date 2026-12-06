@@ -18,6 +18,8 @@ Stage 01 provides the typed core API, dental numbering resources, a schematic SV
 
 ## Install
 
+These packages are not on npm yet. Publication stays closed until the [1.0 criteria](docs/release-1.0.md) are met. After a release, install with:
+
 ```bash
 npm install @odontogram/core @odontogram/svg @odontogram/dentition
 ```
@@ -69,6 +71,10 @@ odontogram.setState({
 - [Architecture](docs/architecture.md) — layer boundaries, packaging, and dependency rules
 - [Feature matrix](docs/feature-matrix.md) — compatibility across packages
 - [API reference](docs/api.md) — constructor, methods, options, state, hooks
+- [Versioning and compatibility](docs/versioning.md) — SemVer, deprecation, and package compatibility
+- [Changelog](CHANGELOG.md) — user-visible changes
+- [Publishing](docs/publishing.md) — provenance workflow and installation smoke tests
+- [1.0 release criteria](docs/release-1.0.md) — release gate and open blockers
 - [Dental model review](docs/dental-review.md) — catalog fixtures, terminology, professional review gate
 - [Attributions & References](docs/attributions.md) — dental standards and architectural patterns
 - [SVG catalog](docs/svg-catalog.md) — occlusal schematic art, manifest API, review gallery
@@ -83,6 +89,9 @@ npm run typecheck    # Strict TypeScript type check
 npm run lint         # Run ESLint across codebase
 npm run format:check # Verify code formatting with Prettier
 npm run verify:pack  # Pack packages into tarballs and verify JS + TS consumers
+npm run api:check    # Compare public exports with the reviewed snapshot
+npm run visual:check # Compare rendered SVG and styles with the visual baselines
+npm run release:check # Print open 1.0 blockers
 npm run validate:svg # Contract validation (template, fixtures, catalog)
 npm run gallery      # SVG catalog review UI (Vite)
 ```
