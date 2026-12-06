@@ -583,7 +583,12 @@ export interface ViewContext {
   state: Readonly<OdontogramState>;
 }
 
-/** Strings are inserted as text; Nodes are cloned before insertion. */
+/**
+ * Content returned by tooth, surface, and annotation hooks.
+ * Strings are untrusted data and are inserted as text, never parsed as HTML or SVG.
+ * Nodes are a trusted boundary: the application built them, and the renderer clones
+ * them into an engine-owned group. Hooks do not accept markup strings.
+ */
 export type CustomContent = string | Node | readonly (string | Node)[] | null | undefined;
 
 /** Optional disposer returned by a custom mount hook. */
@@ -907,6 +912,7 @@ export interface OdontogramOptions {
 
   toothClassNames?: (arg: ToothClassNamesArg) => string | string[];
   toothLabelClassNames?: (arg: ToothLabelContext) => string | string[];
+  /** Untrusted text. The renderer assigns it with `textContent`, not as markup. */
   toothLabelContent?: (arg: ToothLabelContext) => string;
   surfaceClassNames?: (arg: SurfaceHookArg) => string | string[];
   markClassNames?: (arg: MarkClassNamesArg) => string | string[];
