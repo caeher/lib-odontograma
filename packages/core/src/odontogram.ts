@@ -2602,40 +2602,40 @@ export class Odontogram {
     this.viewContext = null;
   }
 
-  private createViewContext(): ViewRenderContext {
-    const el = this.chartEl!;
-    const controlled = this.getMode() === "controlled";
-    const uiReadOnly =
-      controlled ||
+  /** Rendered selection follows the current option. `readOnly` and `selectable` can change after mount. */
+  private interactionLocked(): boolean {
+    return (
+      this.getMode() === "controlled" ||
       Boolean(this.getOption("readOnly")) ||
       Boolean(this.getOption("disabled")) ||
-      !this.getOption("selectable");
+      !this.getOption("selectable")
+    );
+  }
+
+  private createViewContext(): ViewRenderContext {
+    const el = this.chartEl!;
     return {
       el,
       options: this.options,
       state: deepClone(this.state),
       viewOptions: deepClone(this.options.viewOptions),
       requestRender: () => this.requestRender(),
-      selectTooth: uiReadOnly
-        ? () => {
-            /* selection is host-driven in controlled mode */
-          }
-        : (tooth, mode = "replace") => this.selectTooth(tooth, mode),
-      selectSurface: uiReadOnly
-        ? () => {
-            /* selection is host-driven in controlled mode */
-          }
-        : (tooth, surface, mode = "replace") => this.selectSurface(tooth, surface, mode),
-      selectAnnotation: uiReadOnly
-        ? () => {
-            /* selection is host-driven in controlled mode */
-          }
-        : (markId) => this.selectAnnotation(markId),
-      toggleSurfaceSelection: uiReadOnly
-        ? () => {
-            /* selection is host-driven in controlled mode */
-          }
-        : (tooth, surface, mode = "toggle") => this.selectSurface(tooth, surface, mode),
+      selectTooth: (tooth, mode = "replace") => {
+        if (this.interactionLocked()) return;
+        this.selectTooth(tooth, mode);
+      },
+      selectSurface: (tooth, surface, mode = "replace") => {
+        if (this.interactionLocked()) return;
+        this.selectSurface(tooth, surface, mode);
+      },
+      selectAnnotation: (markId) => {
+        if (this.interactionLocked()) return;
+        this.selectAnnotation(markId);
+      },
+      toggleSurfaceSelection: (tooth, surface, mode = "toggle") => {
+        if (this.interactionLocked()) return;
+        this.selectSurface(tooth, surface, mode);
+      },
       emitToothClick: (tooth, jsEvent) => this.emitToothClick(tooth, jsEvent),
       emitSurfaceClick: (tooth, surface, jsEvent) => this.emitSurfaceClick(tooth, surface, jsEvent),
       emitToothDetail: (tooth, trigger, jsEvent) =>
