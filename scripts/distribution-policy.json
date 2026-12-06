@@ -43,6 +43,15 @@
         "@odontogram/core": "0.1.0"
       }
     },
+    "@odontogram/react": {
+      "path": "packages/react",
+      "sideEffects": false,
+      "peerDependencies": {
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+        "@odontogram/core": "0.1.0"
+      }
+    },
     "@odontogram/svg": {
       "path": "packages/svg",
       "sideEffects": ["dist/style.css"],

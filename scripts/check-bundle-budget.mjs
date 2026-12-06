@@ -15,6 +15,7 @@ const entries = [
   { id: "@odontogram/svg", file: "packages/svg/dist/index.js" },
   { id: "@odontogram/angular", file: "packages/angular/dist/index.js" },
   { id: "@odontogram/vue", file: "packages/vue/dist/index.js" },
+  { id: "@odontogram/react", file: "packages/react/dist/index.js" },
 ];
 
 function localImports(filePath, source) {

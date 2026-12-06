@@ -18,5 +18,9 @@
   "@odontogram/vue": {
     "file": "packages/vue/dist/index.js",
     "maxGzipBytes": 8192
+  },
+  "@odontogram/react": {
+    "file": "packages/react/dist/index.js",
+    "maxGzipBytes": 8192
   }
 }

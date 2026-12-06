@@ -6,8 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-export const publishPackageDirs = ["core", "dentition", "svg", "angular", "vue"].map((name) =>
-  path.join(rootDir, "packages", name),
+export const publishPackageDirs = ["core", "dentition", "svg", "angular", "vue", "react"].map(
+  (name) => path.join(rootDir, "packages", name),
 );
 
 export function stageLicenseFiles(packageDir) {
